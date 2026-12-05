@@ -1,0 +1,107 @@
+{
+  "sets": [
+    {
+      "id": "words", "kind": "words", "code": "TEC", "color": "sea",
+      "title": "Technical words people trip on",
+      "blurb": "Stress and sounds on the job words that give a Spanish speaker away.",
+      "tip": "Capitals show the stressed syllable. Say the word alone first, then inside the sentence.",
+      "items": [
+        { "t": "geotextile", "guide": "GEE-oh-tex-tile", "ex": "Lay the geotextile before the underlayer." },
+        { "t": "hydraulic", "guide": "hy-DRAW-lic", "ex": "There's a hydraulic leak on the crane." },
+        { "t": "bollard", "guide": "BOL-ard", "ex": "Tie the barge off on the bollard." },
+        { "t": "ferrule", "guide": "FER-ool", "ex": "Every ferrule needs a blanking plug." },
+        { "t": "tremie", "guide": "TREM-ee", "ex": "Keep the tremie buried in the concrete." },
+        { "t": "revetment", "guide": "re-VET-ment", "ex": "The revetment starts with the existing rock." },
+        { "t": "chainage", "guide": "CHAY-nij", "ex": "Survey every ten metres of chainage." },
+        { "t": "tolerance", "guide": "TOL-er-ance", "ex": "It's inside the tolerance." },
+        { "t": "certificate", "guide": "cer-TIF-i-cut", "note": "the last syllable is weak", "ex": "Send me the test certificate." },
+        { "t": "procurement", "guide": "pro-CURE-ment", "ex": "Procurement is on the critical path." },
+        { "t": "methodology", "guide": "meth-o-DOL-o-gy", "ex": "The methodology is preliminary." },
+        { "t": "galvanised", "guide": "GAL-va-nised", "ex": "All the brackets are galvanised." },
+        { "t": "reinforcement", "guide": "re-in-FORCE-ment", "ex": "The reinforcement arrives cut and bent." },
+        { "t": "excavator", "guide": "EX-ca-vay-tor", "ex": "The excavator profiles the slope." },
+        { "t": "quay", "guide": "KEY", "note": "sounds exactly like key", "ex": "The barge is alongside the quay." },
+        { "t": "buoy", "guide": "BOY", "note": "Australian and British say boy", "ex": "Pick up the riser buoy." },
+        { "t": "anchor", "guide": "ANG-ker", "note": "the ch is a k", "ex": "Drop the stern anchors first." },
+        { "t": "schedule", "guide": "SHED-yool", "note": "you'll also hear SKED-yool", "ex": "The bar schedule is late." },
+        { "t": "programme", "guide": "PRO-gram", "ex": "We're behind on the programme." },
+        { "t": "debris", "guide": "DEB-ree", "note": "the s is silent", "ex": "Clear the debris off the deck." },
+        { "t": "corrosion", "guide": "co-ROH-zhun", "ex": "The wrap stops corrosion in the splash zone." },
+        { "t": "fabrication", "guide": "fab-ri-KAY-shun", "ex": "Fabrication starts on Monday." },
+        { "t": "infrastructure", "guide": "IN-fra-struc-ture", "ex": "It's a critical infrastructure project." },
+        { "t": "vibration", "guide": "vy-BRAY-shun", "ex": "Monitor the vibration near the old jetty." },
+        { "t": "kilometre", "guide": "ki-LOM-i-ter", "note": "KIL-o-mee-ter is also fine", "ex": "The rock barge is a kilometre out." },
+        { "t": "mould", "guide": "MOHLD", "note": "rhymes with old", "ex": "The mould arrives on Friday." },
+        { "t": "data", "guide": "DAH-ta", "note": "Australians mostly say DAH-ta", "ex": "Send me the PDA data." },
+        { "t": "bitumen", "guide": "BICH-oo-men", "ex": "The access road is bitumen." }
+      ]
+    },
+    {
+      "id": "pairs", "kind": "pairs", "code": "PRS", "color": "coral",
+      "title": "Sound pairs",
+      "blurb": "Minimal pairs Spanish speakers mix up: ship and sheep, b and v, th, final consonants.",
+      "tip": "First train your ear with the quiz, then say both sentences and check the red sounds.",
+      "items": [
+        { "a": "still", "b": "steel", "ca": "Is it still raining?", "cb": "The steel arrives on Monday.", "note": "Short i versus long ee." },
+        { "a": "fill", "b": "feel", "ca": "Fill the pile with concrete.", "cb": "I can feel the vibration.", "note": "Short i versus long ee." },
+        { "a": "live", "b": "leave", "ca": "The cable is live.", "cb": "Leave it on the barge.", "note": "Short i versus long ee." },
+        { "a": "full", "b": "fool", "ca": "The skip is full.", "cb": "Don't be a fool.", "note": "Short u versus long oo." },
+        { "a": "pull", "b": "pool", "ca": "Pull the temporary pile.", "cb": "There's a pool of water in the mould.", "note": "Short u versus long oo." },
+        { "a": "cap", "b": "cup", "ca": "Put the cap on the pile.", "cb": "Grab a cup at smoko.", "note": "Open a in cap, short u in cup." },
+        { "a": "bad", "b": "bed", "ca": "That's a bad weld.", "cb": "Clean the casting bed.", "note": "Open a versus e." },
+        { "a": "van", "b": "ban", "ca": "The van is at the gate.", "cb": "There's a ban on hot work.", "note": "V: top teeth on the bottom lip." },
+        { "a": "vest", "b": "best", "ca": "Wear your vest on the deck.", "cb": "That's the best option.", "note": "V: top teeth on the bottom lip." },
+        { "a": "think", "b": "sink", "ca": "I think it's plumb.", "cb": "Don't let the pile sink.", "note": "TH: tongue between the teeth." },
+        { "a": "three", "b": "tree", "ca": "Three piles today.", "cb": "Cut the tree back.", "note": "TH: tongue between the teeth." },
+        { "a": "they", "b": "day", "ca": "They start on Monday.", "cb": "Day shift starts at six.", "note": "Voiced TH, not a d." },
+        { "a": "chip", "b": "ship", "ca": "Chip the concrete back.", "cb": "Ship the moulds on Friday.", "note": "CH is a stop, SH flows." },
+        { "a": "sheet", "b": "seat", "ca": "Grab a sheet of ply.", "cb": "Take a seat.", "note": "SH versus S." },
+        { "a": "weld", "b": "well", "ca": "Grind the weld flush.", "cb": "Well done, mate.", "note": "Say the final d." },
+        { "a": "bolt", "b": "bowl", "ca": "Tighten the bolt.", "cb": "Put it in the bowl.", "note": "Say the final t." },
+        { "a": "hold", "b": "old", "ca": "Hold the tag line.", "cb": "That's the old revision.", "note": "Breathe out the h." },
+        { "a": "plant", "b": "plan", "ca": "The plant is on the barge.", "cb": "What's the plan?", "note": "Say the final t." }
+      ]
+    },
+    {
+      "id": "stress", "kind": "stress", "code": "STR", "color": "amber",
+      "title": "Noun or verb stress",
+      "blurb": "REcord or reCORD, PROgress or proGRESS. Same spelling, different stress.",
+      "tip": "Nouns usually stress the first syllable, verbs the second.",
+      "items": [
+        { "w": "record", "ns": "REcord", "vs": "reCORD", "noun": "Send me the driving record.", "verb": "Please record the set." },
+        { "w": "progress", "ns": "PROgress", "vs": "proGRESS", "noun": "Good progress this week.", "verb": "We can't progress until it's released." },
+        { "w": "permit", "ns": "PERmit", "vs": "perMIT", "noun": "We need a hot work permit.", "verb": "The tide won't permit it." },
+        { "w": "project", "ns": "PROject", "vs": "proJECT", "noun": "The project runs for nine months.", "verb": "We project a two week delay." },
+        { "w": "increase", "ns": "INcrease", "vs": "inCREASE", "noun": "There's a small increase in price.", "verb": "They'll increase the price in March." },
+        { "w": "present", "ns": "PREsent", "vs": "preSENT", "noun": "Was the engineer present at the inspection?", "verb": "I'll present the method on Friday." },
+        { "w": "survey", "ns": "SURvey", "vs": "surVEY", "noun": "The survey is done.", "verb": "We'll survey the piles tomorrow." },
+        { "w": "contract", "ns": "CONtract", "vs": "conTRACT", "noun": "It's in the contract.", "verb": "Steel will contract as it cools." },
+        { "w": "object", "ns": "OBject", "vs": "obJECT", "noun": "There's an object on the seabed.", "verb": "They might object to the night work." }
+      ]
+    },
+    {
+      "id": "numbers", "kind": "numbers", "code": "123", "color": "steel",
+      "title": "Numbers on site",
+      "blurb": "Levels, sizes, grades and ratios the way Australians say them out loud.",
+      "tip": "Australians say \"mil\" for millimetres and \"oh\" for zero in levels.",
+      "items": [
+        { "w": "RL 1.970", "say": "R L one point nine seven oh", "note": "reduced level" },
+        { "w": "610 x 16 tube", "say": "six-ten by sixteen tube" },
+        { "w": "2.2 t rock", "say": "two point two tonne rock" },
+        { "w": "1H:4V", "say": "one horizontal to four vertical" },
+        { "w": "N24 @ 200", "say": "N twenty-four at two hundred centres" },
+        { "w": "M30 ferrule", "say": "M thirty ferrule" },
+        { "w": "25 x 25 chamfer", "say": "twenty-five by twenty-five chamfer" },
+        { "w": "65 mm cover", "say": "sixty-five mil cover" },
+        { "w": "CH 120", "say": "chainage one twenty" },
+        { "w": "HAT + 0.5 m", "say": "highest astronomical tide plus half a metre" },
+        { "w": "15 kn / 0.8 m", "say": "fifteen knots and point eight of a metre" },
+        { "w": "3150 long", "say": "thirty-one fifty long" },
+        { "w": "1 in 100", "say": "one in a hundred" },
+        { "w": "50 MPa", "say": "fifty M P A" },
+        { "w": "200UC46.2", "say": "two hundred U C forty-six point two" },
+        { "w": "±75 mm", "say": "plus or minus seventy-five mil" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "courses": [
+    { "id": "workplace", "code": "WE", "title": "Workplace English", "blurb": "Site and office English for marine construction", "status": "ready", "file": "courses/workplace.json" },
+    { "id": "marine-piling", "code": "MP", "title": "Marine Piling", "blurb": "Requirements, reasoning and installation technology", "status": "next" },
+    { "id": "tmr", "code": "TMR", "title": "TMR Piling Guide", "blurb": "MRTS hold points, testing, tolerances and ITPs", "status": "next" },
+    { "id": "jetty", "code": "JT", "title": "Jetty", "blurb": "Headstocks, girders, deck and fenders", "status": "planned" },
+    { "id": "revetment", "code": "RV", "title": "Revetment", "blurb": "Armour, underlayer, geotextile and survey", "status": "planned" },
+    { "id": "diving", "code": "DV", "title": "Diving works", "blurb": "Underwater inspection, cutting and fixing", "status": "planned" }
+  ]
+}
