@@ -250,3 +250,6 @@ details.shadow{margin-top:12px}details.shadow summary{cursor:pointer;font-weight
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:var(--sh);max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.coach{margin-top:12px;border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--hv) 12%,var(--card));border:1.5px solid color-mix(in srgb,var(--hv) 45%,transparent);display:flex;flex-direction:column;gap:6px}
+.coach p{margin:0}.coach .fixl{padding-left:10px;border-left:3px solid var(--coral)}

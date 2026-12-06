@@ -2,6 +2,7 @@ import { $, $$, el, plain, marked, answerOf, shuffle, pickN, todayKey, weekKeys,
 import { S, P, save, saveSettings, startClock, secToday, secWeek, secTotal, streak, rank, addXP, srsLearn, srsGrade, isLearned, dueKeys, logWeak, gradeWeak, weakWords, logPron, weakPronWords, weakPhonemes, replaceP } from "./store.js";
 import { loadManifest, say, stop, assess, transcribe, cancelListening, isListening, hasAzure, canListen, warmSDK, testAzure } from "./speech.js";
 import { initSync, pull, sync, onSync } from "./sync.js";
+import { hasCoach, ask, runCoach, roleplayPrompt, sentencePrompt } from "./coach.js";
 
 const app = $("#app");
 let COURSES = [], C = null, LAB = null;
@@ -209,7 +210,7 @@ function roleCard(sc, mod, { onDone } = {}) {
   const done = () => !!P.rp[C.id + ":" + sc.id];
   const badge = el("span", { class: "badge" + (done() ? " good" : "") }, done() ? "Done" : "Not yet");
   const ta = el("textarea", { class: "txt", rows: 3, placeholder: "Tap “Answer” and speak. Your words appear here. You can also type." });
-  const models = el("div");
+  const models = el("div"), coachBox = el("div");
   const mic = el("button", { class: "mic", type: "button" }, ico("mic"), el("span", null, "Answer"));
   let handle = null;
   mic.addEventListener("click", async () => {
@@ -229,13 +230,17 @@ function roleCard(sc, mod, { onDone } = {}) {
       mk("Pro", sc.pro, "pro"), sc.site ? mk("Site talk", sc.site, "site") : null,
       sc.keys && sc.keys.length ? el("div", { class: "keys" }, el("b", null, "Useful here: "), sc.keys.map(k => el("span", { class: "chip" }, k))) : null,
       el("details", { class: "shadow" }, el("summary", null, "Shadow the model answer (scored)"), speakCard(sc.pro, { key: C.id + ":rp:" + sc.id, compact: true })),
-      el("div", { class: "ctrl" }, el("button", { class: "btn small", type: "button", onclick: e => copyCoach(sc, ta.value, e.currentTarget) }, "Copy for Claude")));
+      el("div", { class: "ctrl" }, hasCoach() ? null : el("button", { class: "btn small", type: "button", onclick: e => copyCoach(sc, ta.value, e.currentTarget) }, "Copy for Claude")));
     if (!done()) { P.rp[C.id + ":" + sc.id] = { at: Date.now() }; addXP(ta.value.trim().split(/\s+/).length >= 6 ? 10 : 4); badge.className = "badge good"; badge.textContent = "Done"; onDone && onDone(); }
   };
   return el("div", { class: "card role" },
     el("div", { class: "srow" }, el("div", null, el("span", { class: "eyebrow" }, "Situation"), el("p", { class: "sit" }, sc.s)), badge),
-    el("div", { class: "ctrl" }, playBtn(sc.s), mic, el("button", { class: "btn small", type: "button", onclick: show }, "Show model answers")),
-    ta, models);
+    el("div", { class: "ctrl" }, playBtn(sc.s), mic, el("button", { class: "btn small", type: "button", onclick: show }, "Show model answers"),
+      hasCoach() ? el("button", { class: "btn small hv", type: "button", onclick: async e => {
+        if (ta.value.trim().split(/\s+/).length < 3) { toast("Answer first (say it or type it), then ask the coach."); return; }
+        if (await runCoach(coachBox, roleplayPrompt(sc, ta.value), e.currentTarget)) addXP(3);
+      } }, "Coach feedback") : null),
+    ta, coachBox, models);
 }
 function copyCoach(sc, answer, btn) {
   const txt = "I'm a Spanish-speaking project manager at an Australian marine construction company, practising workplace English. Give me short, direct feedback.\n\nSituation: " + sc.s + "\n\nMy spoken answer (speech to text, ignore punctuation):\n\"" + (answer || "(no answer)") + "\"\n\nModel answer (pro): " + sc.pro + "\n\nPlease give: 1) what worked, 2) up to 3 corrections as 'you said → better', 3) one natural Australian version in a professional register and one in relaxed site talk.";
@@ -474,8 +479,9 @@ function viewLab(setId) {
   const back = ["#lab", "Pronunciation Lab"];
   if (setId === "own") {
     const ta = el("textarea", { class: "txt", rows: 2, placeholder: "e.g. We'll give you two working days' notice before we start piling." });
-    const out = el("div");
-    app.replaceChildren(header("Your own sentence", "Type it, hear Natasha say it, then record yourself.", back), el("div", { class: "card" }, ta, el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", onclick: () => { const t = ta.value.trim(); if (!t) return; out.replaceChildren(speakCard(t, { key: "own:" + t.toLowerCase().slice(0, 80) })); say(t); } }, "Practise this"))), out,
+    const out = el("div"), cbox = el("div");
+    app.replaceChildren(header("Your own sentence", "Type it, hear Natasha say it, then record yourself.", back), el("div", { class: "card" }, ta, el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", onclick: () => { const t = ta.value.trim(); if (!t) return; out.replaceChildren(speakCard(t, { key: "own:" + t.toLowerCase().slice(0, 80) })); say(t); } }, "Practise this"),
+        hasCoach() ? el("button", { class: "btn hv", type: "button", onclick: e => { const t = ta.value.trim(); if (!t) return; runCoach(cbox, sentencePrompt(t), e.currentTarget); } }, "Check my English") : null), cbox), out,
       hasAzure() ? null : el("p", { class: "note" }, "Without the Azure key the audio uses your device voice."));
     return;
   }
@@ -519,6 +525,9 @@ function viewMe() {
   const keyIn = el("input", { class: "txt", type: "password", value: S.azureKey, placeholder: "Azure Speech key", autocomplete: "off" });
   const regIn = el("select", { class: "sel" }, ["australiaeast", "australiasoutheast", "southeastasia", "eastus", "westeurope"].map(x => el("option", { value: x, selected: S.region === x }, x)));
   const ghIn = el("input", { class: "txt", type: "password", value: S.ghToken, placeholder: "GitHub token with gist scope", autocomplete: "off" });
+  const aoE = el("input", { class: "txt", type: "url", value: S.aoaiEndpoint, placeholder: "https://your-resource.openai.azure.com/", autocomplete: "off" });
+  const aoK = el("input", { class: "txt", type: "password", value: S.aoaiKey, placeholder: "Azure OpenAI key", autocomplete: "off" });
+  const aoD = el("input", { class: "txt", type: "text", value: S.aoaiDeploy, placeholder: "Deployment name, e.g. coach-mini", autocomplete: "off", autocapitalize: "off" });
   const syncMsg = el("span", { class: "muted" }, sync.msg + (sync.at ? " · " + new Date(sync.at).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" }) : ""));
   onSync(() => { syncMsg.textContent = sync.msg + (sync.at ? " · " + new Date(sync.at).toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit" }) : ""); });
   const rate = el("input", { type: "range", min: "0.7", max: "1.2", step: "0.05", value: S.rate });
@@ -537,6 +546,9 @@ function viewMe() {
       el("label", { class: "fld" }, el("span", null, "Key"), keyIn), el("label", { class: "fld" }, el("span", null, "Region"), regIn),
       el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", onclick: async () => { S.azureKey = keyIn.value.trim(); S.region = regIn.value; saveSettings(); warmSDK(); if (!S.azureKey) { toast("Key removed. Using the device voice."); return; } try { await testAzure(); toast("Connected. You should hear Natasha."); } catch (e) { toast("Saved, but the test failed: " + (e.message || e) + "."); } } }, "Save and test"),
         el("button", { class: "btn", type: "button", onclick: () => { keyIn.type = keyIn.type === "password" ? "text" : "password"; } }, "Show / hide"))),
+    el("section", { class: "card set" }, el("h2", null, "AI coach (Azure OpenAI)"), el("p", { class: "muted" }, "Gives feedback on role-plays and checks your own sentences. Stays on this device."),
+      el("label", { class: "fld" }, el("span", null, "Endpoint"), aoE), el("label", { class: "fld" }, el("span", null, "Key"), aoK), el("label", { class: "fld" }, el("span", null, "Deployment"), aoD),
+      el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", onclick: async e => { S.aoaiEndpoint = aoE.value.trim(); S.aoaiKey = aoK.value.trim(); S.aoaiDeploy = aoD.value.trim(); saveSettings(); if (!hasCoach()) { toast("Coach off."); return; } const b = e.currentTarget; b.disabled = true; try { const t = await ask("Reply with exactly: G'day Jordan, your coach is ready."); toast(t.slice(0, 80)); } catch (err) { toast("Saved, but the test failed: " + err.message); } b.disabled = false; } }, "Save and test"))),
     el("section", { class: "card set" }, el("h2", null, "Sync between PC, iPad and iPhone"), el("p", { class: "muted" }, "Progress is saved to a secret GitHub Gist. Paste the same token on each device."),
       el("label", { class: "fld" }, el("span", null, "GitHub token"), ghIn),
       el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", onclick: async () => { const fresh = ghIn.value.trim() !== S.ghToken; S.ghToken = ghIn.value.trim(); saveSettings(); if (fresh) initSync(); else await pull(); route(); } }, "Save and sync now"), syncMsg)),

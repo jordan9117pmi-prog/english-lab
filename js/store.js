@@ -5,7 +5,7 @@ const PK = "elab.progress.v1", SK = "elab.settings.v1";
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 
 export const S = Object.assign({
-  azureKey: "", region: "australiaeast", ghToken: "", gistId: "",
+  azureKey: "", region: "australiaeast", ghToken: "", gistId: "", aoaiEndpoint: "", aoaiKey: "", aoaiDeploy: "",
   rate: 1, es: false, theme: "auto", course: "workplace", focus: {}, reg: "pro", dailyGoal: 30, weeklyGoal: 480
 }, read(SK, {}));
 export function saveSettings() { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (e) {} }

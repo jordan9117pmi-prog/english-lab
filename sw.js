@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION when the app shell changes.
-const VERSION = "elab-v2";
-const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/util.js", "js/store.js", "js/speech.js", "js/sync.js", "courses/index.json", "courses/workplace.json", "courses/lab.json", "audio/manifest.json", "manifest.webmanifest", "icons/icon.svg"];
+const VERSION = "elab-v3";
+const SHELL = ["./", "index.html", "css/app.css", "js/app.js", "js/util.js", "js/store.js", "js/speech.js", "js/sync.js", "js/coach.js", "courses/index.json", "courses/workplace.json", "courses/lab.json", "audio/manifest.json", "manifest.webmanifest", "icons/icon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== "elab-audio" && k !== "elab-tts").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
