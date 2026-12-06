@@ -8,17 +8,30 @@ const SYS = "You are an English speaking coach for Jordan, a Colombian project m
 
 export async function ask(user, system = SYS) {
   const base = S.aoaiEndpoint.trim().replace(/\/+$/, "").replace(/\/openai.*$/, "");
-  const url = base + "/openai/deployments/" + encodeURIComponent(S.aoaiDeploy.trim()) + "/chat/completions?api-version=2024-10-21";
-  let r;
-  try {
-    r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "api-key": S.aoaiKey.trim() }, body: JSON.stringify({ messages: [{ role: "system", content: system }, { role: "user", content: user }] }) });
-  } catch (e) { throw new Error("couldn't reach Azure (check the endpoint)"); }
-  if (!r.ok) {
+  const dep = S.aoaiDeploy.trim(), key = S.aoaiKey.trim();
+  const messages = [{ role: "system", content: system }, { role: "user", content: user }];
+  // Newer Azure "v1" API first (needed by gpt-5 family); then the classic deployments route.
+  const tries = [
+    [base + "/openai/v1/chat/completions", { model: dep, messages, reasoning_effort: "low" }],
+    [base + "/openai/v1/chat/completions", { model: dep, messages }],
+    [base + "/openai/deployments/" + encodeURIComponent(dep) + "/chat/completions?api-version=2025-04-01-preview", { messages }],
+    [base + "/openai/deployments/" + encodeURIComponent(dep) + "/chat/completions?api-version=2024-10-21", { messages }]
+  ];
+  let last = null;
+  for (const [url, body] of tries) {
+    let r;
+    try { r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "api-key": key }, body: JSON.stringify(body) }); }
+    catch (e) { last = new Error("couldn't reach Azure (check the endpoint)"); continue; }
+    if (r.ok) {
+      const j = await r.json();
+      return ((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").replace(/\*\*|^#+\s*/gm, "").trim();
+    }
     const t = await r.text().catch(() => "");
-    throw new Error(r.status === 401 ? "the key is wrong" : r.status === 404 ? "the endpoint or the deployment name is wrong" : r.status === 429 ? "too many requests, try again in a minute" : "Azure answered " + r.status + " " + t.slice(0, 140));
+    if (r.status === 401 || r.status === 403) throw new Error("the key is wrong");
+    if (r.status === 429) throw new Error("too many requests, try again in a minute");
+    last = new Error(r.status === 404 ? "the endpoint or the deployment name is wrong" : "Azure answered " + r.status + " " + t.slice(0, 140));
   }
-  const j = await r.json();
-  return ((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").replace(/\*\*|^#+\s*/gm, "").trim();
+  throw last || new Error("no answer");
 }
 
 export function roleplayPrompt(sc, answer) {
