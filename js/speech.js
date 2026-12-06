@@ -1,6 +1,6 @@
 // Audio out (pre-generated MP3, live Azure TTS, browser voice) and audio in (Azure pronunciation assessment and transcription, browser fallback).
 import { S } from "./store.js";
-import { VOICE, plain, audioId, toast } from "./util.js";
+import { VOICE, plain, audioId, toast, toks } from "./util.js";
 
 let have = new Set();
 export async function loadManifest() {
@@ -86,37 +86,69 @@ let active = null; // current recogniser, so a second tap can stop it
 export function cancelListening() { if (active) { try { active.stop(); } catch (e) {} } }
 export const isListening = () => !!active;
 
-// Scripted pronunciation assessment of one reference sentence. Resolves with scores and per word detail.
+// Scripted pronunciation assessment of one reference sentence.
+// Continuous mode: it stops by itself 1.5 s after you finish, or when you tap the button again. A second tap never throws the result away.
 export async function assess(ref, { onState } = {}) {
   ref = plain(ref);
   if (!hasAzure()) return fallbackAssess(ref, onState);
   const sdk = await loadSDK();
   const sc = sdk.SpeechConfig.fromSubscription(S.azureKey, S.region);
   sc.speechRecognitionLanguage = "en-AU";
-  sc.setProperty(sdk.PropertyId.SpeechServiceConnection_EndSilenceTimeoutMs, "1200");
   const ac = sdk.AudioConfig.fromDefaultMicrophoneInput();
-  const pa = new sdk.PronunciationAssessmentConfig(ref, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, true);
+  const pa = new sdk.PronunciationAssessmentConfig(ref, sdk.PronunciationAssessmentGradingSystem.HundredMark, sdk.PronunciationAssessmentGranularity.Phoneme, false);
   const rec = new sdk.SpeechRecognizer(sc, ac); pa.applyTo(rec);
-  onState && onState("listening");
+  const segs = [];
   return new Promise((resolve, reject) => {
-    let closed = false; const close = () => { if (!closed) { closed = true; active = null; try { rec.close(); } catch (e) {} } };
-    active = { stop: () => { close(); resolve({ cancelled: true }); } };
-    const guard = setTimeout(() => { close(); resolve({ cancelled: true, timeout: true }); }, 25000);
-    rec.recognizeOnceAsync(result => {
-      clearTimeout(guard);
-      try {
-        if (result.reason !== sdk.ResultReason.RecognizedSpeech) { close(); return resolve({ nomatch: true, reason: result.errorDetails || "I didn't catch anything." }); }
-        const j = JSON.parse(result.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult));
-        const nb = j.NBest && j.NBest[0] || {}; const pa2 = nb.PronunciationAssessment || nb;
-        const words = (nb.Words || []).filter(w => (w.PronunciationAssessment || {}).ErrorType !== "Insertion").map(w => ({
-          w: w.Word, acc: Math.round((w.PronunciationAssessment || w).AccuracyScore ?? 0), err: (w.PronunciationAssessment || {}).ErrorType || "None",
-          phonemes: (w.Phonemes || []).map(p => ({ p: p.Phoneme, acc: Math.round((p.PronunciationAssessment || p).AccuracyScore ?? 0) }))
-        }));
-        close();
-        resolve({ ref, text: result.text, pron: Math.round(pa2.PronScore ?? 0), acc: Math.round(pa2.AccuracyScore ?? 0), flu: Math.round(pa2.FluencyScore ?? 0), comp: Math.round(pa2.CompletenessScore ?? 0), words, azure: true });
-      } catch (e) { close(); reject(e); }
-    }, err => { clearTimeout(guard); close(); reject(new Error(String(err))); });
+    let finished = false, quiet = null, heard = false;
+    const guard = setTimeout(() => finish(), 30000);
+    const idle = setTimeout(() => { if (!heard) finish(); }, 9000);
+    function finish() {
+      if (finished) return; finished = true; clearTimeout(quiet); clearTimeout(guard); clearTimeout(idle);
+      const done = () => { active = null; try { rec.close(); } catch (e) {} resolve(segs.length ? build(ref, segs) : { nomatch: true, reason: "I didn't catch anything." }); };
+      try { rec.stopContinuousRecognitionAsync(done, done); } catch (e) { done(); }
+    }
+    rec.recognizing = () => { heard = true; clearTimeout(quiet); quiet = setTimeout(finish, 4000); };
+    rec.recognized = (_, e) => {
+      if (e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
+      try { segs.push(JSON.parse(e.result.properties.getProperty(sdk.PropertyId.SpeechServiceResponse_JsonResult))); } catch (err) {}
+      clearTimeout(quiet); quiet = setTimeout(finish, 1500);
+    };
+    rec.canceled = (_, e) => {
+      if (finished) return;
+      if (e.errorDetails) { finished = true; clearTimeout(guard); clearTimeout(idle); clearTimeout(quiet); active = null; try { rec.close(); } catch (x) {} reject(new Error(e.errorDetails)); }
+      else finish();
+    };
+    active = { stop: finish };
+    rec.startContinuousRecognitionAsync(() => onState && onState("listening"), err => { finished = true; clearTimeout(guard); clearTimeout(idle); active = null; reject(new Error(String(err))); });
   });
+}
+// Merge the recognised segments and line them up with the reference words.
+export function build(ref, segs) {
+  const az = [], text = [];
+  let fluSum = 0, fluN = 0;
+  for (const j of segs) {
+    const nb = (j.NBest && j.NBest[0]) || {}; const pa = nb.PronunciationAssessment || nb;
+    text.push(j.DisplayText || nb.Display || "");
+    const ws = (nb.Words || []).filter(w => (w.PronunciationAssessment || {}).ErrorType !== "Insertion");
+    if (pa.FluencyScore != null && ws.length) { fluSum += pa.FluencyScore * ws.length; fluN += ws.length; }
+    for (const w of ws) az.push({ k: (toks(w.Word)[0] || ""), w: w.Word, acc: Math.round((w.PronunciationAssessment || w).AccuracyScore ?? 0),
+      phonemes: (w.Phonemes || []).map(p => ({ p: p.Phoneme, acc: Math.round((p.PronunciationAssessment || p).AccuracyScore ?? 0) })) });
+  }
+  const R = toks(ref), A = az.map(a => a.k);
+  const L = Array.from({ length: R.length + 1 }, () => Array(A.length + 1).fill(0));
+  for (let i = R.length - 1; i >= 0; i--) for (let j = A.length - 1; j >= 0; j--) L[i][j] = R[i] === A[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const words = []; let i = 0, j = 0;
+  while (i < R.length) {
+    if (j < A.length && R[i] === A[j]) { words.push({ w: R[i], acc: az[j].acc, err: az[j].acc < 60 ? "Mispronunciation" : "None", phonemes: az[j].phonemes }); i++; j++; }
+    else if (j < A.length && L[i][j + 1] >= L[i + 1][j]) j++;
+    else { words.push({ w: R[i], acc: 0, err: "Omission", phonemes: [] }); i++; }
+  }
+  const said = words.filter(w => w.err !== "Omission");
+  const acc = said.length ? Math.round(said.reduce((a, w) => a + w.acc, 0) / said.length) : 0;
+  const comp = R.length ? Math.round(said.length / R.length * 100) : 0;
+  const flu = fluN ? Math.round(fluSum / fluN) : acc;
+  const pron = Math.round(acc * 0.6 + flu * 0.2 + comp * 0.2);
+  return { ref, text: text.join(" ").trim(), pron, acc, flu, comp, words, azure: true };
 }
 
 // Free speech transcription (role-plays). Call stop() on the returned handle to finish.

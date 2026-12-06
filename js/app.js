@@ -74,8 +74,8 @@ function speakCard(text, { key, extra, compact, onScore } = {}) {
   mic.addEventListener("click", async () => {
     if (isListening()) { cancelListening(); return; }
     if (!canListen()) { res.replaceChildren(el("p", { class: "note" }, "Add your Azure key in Me → Settings to get a pronunciation score.")); return; }
-    stop(); mic.classList.add("live"); mic.lastChild.textContent = "Listening… tap to stop";
-    res.replaceChildren(el("p", { class: "muted" }, "Speak now."));
+    stop(); mic.classList.add("live"); mic.lastChild.textContent = "Listening… tap when done";
+    res.replaceChildren(el("p", { class: "muted" }, "Speak now. It stops by itself when you pause, or tap the button when you finish."));
     try {
       const r = await assess(ref);
       if (r.cancelled) { res.replaceChildren(el("p", { class: "muted" }, r.timeout ? "Timed out. Try again." : "Stopped.")); return; }
