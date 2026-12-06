@@ -361,7 +361,7 @@ function viewCourse() {
   const groups = C.groups || [{ id: "all", title: "Modules" }];
   app.replaceChildren(
     el("div", { class: "chead" }, el("div", null, el("p", { class: "eyebrow" }, "Course"), el("h1", null, C.title), el("p", { class: "lead" }, C.subtitle)), el("button", { class: "btn", type: "button", onclick: openSwitcher }, "Switch course")),
-    groups.map(g => {
+    ...groups.map(g => {
       const mods = C.modules.filter(m => (m.group || "all") === g.id); if (!mods.length) return null;
       return el("section", null, el("div", { class: "ghead" }, el("h2", null, g.title), g.blurb ? el("p", { class: "muted" }, g.blurb) : null),
         el("div", { class: "mgrid" }, mods.map(m => {
