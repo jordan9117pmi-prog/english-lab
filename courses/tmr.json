@@ -1,0 +1,1243 @@
+{
+ "id": "tmr",
+ "title": "TMR Piling Guide",
+ "short": "TMR Guide",
+ "subtitle": "A study guide to the TMR specifications you will see most in Queensland: hold points, testing, tolerances, ITPs and the clauses that move money. Always check the contract's own copy and annexures.",
+ "groups": [
+  {
+   "id": "spec",
+   "title": "Specifications",
+   "blurb": "MRTS66, MRTS65, MRTS63, MRTS70 and MRTS78."
+  }
+ ],
+ "modules": [
+  {
+   "id": "basics",
+   "group": "spec",
+   "kind": "read",
+   "code": "QA",
+   "color": "navy",
+   "title": "Why QA is money",
+   "blurb": "Concepts before specs. A well managed hold point shifts risk; a badly managed one leaves it with you.",
+   "intro": "Concepts before specs. A well managed hold point shifts risk; a badly managed one leaves it with you.",
+   "blocks": [
+    {
+     "p": "Concepts before specs. A well managed hold point shifts risk; a badly managed one leaves it with you."
+    },
+    {
+     "h": "Inspection route"
+    },
+    {
+     "route": [
+      [
+       "Procedure",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Approval",
+       [
+        "HP"
+       ]
+      ],
+      [
+       "Execution",
+       [
+        "WP"
+       ]
+      ],
+      [
+       "Testing",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Release",
+       [
+        "HP"
+       ]
+      ],
+      [
+       "Record",
+       [
+        "R"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "The numbers you need to know"
+    },
+    {
+     "nums": [
+      [
+       "HP",
+       "Hold point: work stops until the Administrator releases it in writing"
+      ],
+      [
+       "WP",
+       "Witness point: you give notice; if they don't attend, you proceed"
+      ],
+      [
+       "MS",
+       "Milestone: a deliverable with a deadline"
+      ],
+      [
+       "ITP",
+       "Inspection and test plan: activity, criterion, frequency, HP or WP, record"
+      ]
+     ]
+    },
+    {
+     "h": "The 7 commercial rules"
+    },
+    {
+     "list": [
+      "A hold point released in writing means the client accepted that step. Without a written release, the risk of rework is yours.",
+      "Record the time you notified a hold point and the time it was released. That is your evidence if the delay is the client's.",
+      "Milestones (28 days, 18 working days, 4 weeks) are contract deadlines: put them in the programme from day one.",
+      "The measurement specs say \"No additional payment for compliance\": meeting the MRTS is already in your price. Price the testing you will actually do.",
+      "Out of tolerance means correction at the Contractor's cost. Survey it yourself before the client does.",
+      "For driven piles, a change in founding level of less than 1 m is treated as a variation. Record it.",
+      "Where the hold point table and the text disagree (it happens in MRTS65 and MRTS78), raise an RFI early and plan to the stricter timeframe."
+     ]
+    },
+    {
+     "h": "How to build an ITP line"
+    },
+    {
+     "list": [
+      "Activity: for example, driving pile, pier 2.",
+      "Acceptance criterion with a number: set at least the calculated set, minimum penetration reached, position within 75 mm.",
+      "Reference: spec and clause (MRTS66 cl. 7.12).",
+      "Frequency: every pile, 10%, or one per pier.",
+      "Type: HP, WP or record.",
+      "Record that proves it: driving log every 0.25 m, HSDT report, survey.",
+      "Responsible: who signs (supervisor, quality engineer, Administrator)."
+     ]
+    },
+    {
+     "h": "Example ITP: driven steel pile"
+    },
+    {
+     "table": {
+      "cols": [
+       "Activity",
+       "Criterion",
+       "Ref.",
+       "Frequency",
+       "Type",
+       "Record",
+       "Responsible"
+      ],
+      "rows": [
+       [
+        "Pile receipt",
+        "Compliant certificates, bow ≤ 0.0007 L, driving end square within 2 mm",
+        "MRTS66 5.1",
+        "Every pile",
+        "MS",
+        "Certificates and receipt checklist",
+        "Quality engineer"
+       ],
+       [
+        "Pile driving procedure approval",
+        "Procedure approved in writing",
+        "MRTS66 7.1",
+        "Once",
+        "HP",
+        "HP3 release letter",
+        "PM"
+       ],
+       [
+        "Inspection before driving",
+        "Pile undamaged, marked, galvanising intact",
+        "MRTS66 7.1",
+        "Every pile",
+        "HP",
+        "HP4 release",
+        "Supervisor"
+       ],
+       [
+        "Driving",
+        "Set ≥ calculated, minimum penetration, ≤ 25 mm per blow",
+        "MRTS66 7.7 to 7.12",
+        "Every pile",
+        "HP",
+        "Driving log (0.25 m) and last 10 blows",
+        "Supervisor"
+       ],
+       [
+        "Dynamic testing",
+        "Capacity achieved, no damage",
+        "MRTS66 7.10 / MRTS68",
+        "≥ 10%, ≥ 1 per pier",
+        "R",
+        "HSDT report",
+        "Testing contractor"
+       ],
+       [
+        "Final position",
+        "≤ 75 mm in plan, ≤ 20 mm/m rake deviation",
+        "MRTS66 7.4",
+        "Every pile",
+        "R",
+        "Survey",
+        "Surveyor"
+       ],
+       [
+        "Splice",
+        "WPS approved, weld inspected, coating cured",
+        "MRTS66 9",
+        "Every splice",
+        "HP",
+        "HP9/HP10 release and report",
+        "Welding inspector"
+       ]
+      ],
+      "v": -1,
+      "ref": 2,
+      "flags": 4
+     }
+    },
+    {
+     "box": "money",
+     "title": "What protects you",
+     "p": "The golden rule: if it isn't in a signed record, for the purposes of a claim it didn't happen."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "You're ready to drive and the Administrator hasn't arrived. What does MRTS66 say?",
+     "opts": [
+      "Drive and send the record later",
+      "Wait: driving is HP5, only in their presence",
+      "Drive the first metre only"
+     ],
+     "a": 1,
+     "why": "Driving is HP5. Record the notice time and the wait: it's your standby evidence."
+    },
+    {
+     "q": "MRTS65's table says 21 days and the text 18 working days. What do you do?",
+     "opts": [
+      "Use the shorter one",
+      "Raise an early RFI and plan to the stricter one",
+      "Ignore it"
+     ],
+     "a": 1,
+     "why": "Clarify discrepancies in writing at the start."
+    }
+   ],
+   "items": [
+    {
+     "id": "basics01",
+     "t": "Hold point vs witness point",
+     "m": "HP: no progress without a written release. WP: you give notice; if the client doesn't attend, you proceed."
+    },
+    {
+     "id": "basics02",
+     "t": "MRS: 'No additional payment for compliance'",
+     "m": "Meeting the MRTS is included in the price: price the testing and records"
+    },
+    {
+     "id": "basics03",
+     "t": "Founding level change under 1 m on driven piles",
+     "m": "Treated as a variation (MRTS66 cl. 11, MRTS65 cl. 12)"
+    }
+   ],
+   "speak": [
+    "If it isn't in a signed record, for a claim it didn't happen.",
+    "I've noted the time we gave notice and the time you released the hold point.",
+    "The table and the text disagree, so we'll raise an RFI and plan to the longer time."
+   ],
+   "links": [
+    {
+     "title": "TMR specifications, Category 2: Bridges, Marine and Structures",
+     "u": "https://www.tmr.qld.gov.au/business-industry/technical-standards-publications/specifications/2-bridges-marine-and-structures",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "mrts66",
+   "group": "spec",
+   "kind": "read",
+   "code": "66",
+   "color": "navy",
+   "title": "MRTS66 · Driven steel piles",
+   "blurb": "Covers UBP, UC, I and hollow sections. It does not generally cover marine structures; for marine works…",
+   "intro": "Covers UBP, UC, I and hollow sections. It does not generally cover marine structures; for marine works driving usually sits in the MRTS300 series. Always read it with Annexure MRTS66.1 for capacity, minimum penetration and hammer.",
+   "blocks": [
+    {
+     "p": "Covers UBP, UC, I and hollow sections. It does not generally cover marine structures; for marine works driving usually sits in the MRTS300 series. Always read it with Annexure MRTS66.1 for capacity, minimum penetration and hammer."
+    },
+    {
+     "h": "Inspection route"
+    },
+    {
+     "route": [
+      [
+       "Procedures and pads",
+       [
+        "HP1"
+       ]
+      ],
+      [
+       "Material certificates",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Transport",
+       [
+        "HP2"
+       ]
+      ],
+      [
+       "Pile driving procedure",
+       [
+        "MS",
+        "HP3"
+       ]
+      ],
+      [
+       "Pile inspection",
+       [
+        "HP4"
+       ]
+      ],
+      [
+       "Witnessed driving",
+       [
+        "HP5",
+        "HP8"
+       ]
+      ],
+      [
+       "Splices",
+       [
+        "HP9",
+        "HP10"
+       ]
+      ],
+      [
+       "Out of tolerance",
+       [
+        "HP7"
+       ]
+      ],
+      [
+       "Equipment removal",
+       [
+        "HP6"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "The numbers you need to know"
+    },
+    {
+     "nums": [
+      [
+       "75 mm",
+       "maximum pile head deviation in plan"
+      ],
+      [
+       "20 mm/m",
+       "maximum deviation from the specified rake"
+      ],
+      [
+       "2.5 mm",
+       "set per blow: nominal refusal; never accept less"
+      ],
+      [
+       "25 mm",
+       "maximum penetration per blow; above it, reduce energy"
+      ],
+      [
+       "≥ 10%",
+       "piles with HSDT (+1 per pier, all test and raked piles)"
+      ],
+      [
+       "2 m",
+       "maximum hammer drop"
+      ],
+      [
+       "0.25 m",
+       "driving log interval"
+      ],
+      [
+       "600 g/m²",
+       "minimum average galvanising mass"
+      ]
+     ]
+    },
+    {
+     "h": "Testing"
+    },
+    {
+     "list": [
+      "HSDT (PDA) to MRTS68: at least 10% of piles, at least one per pier or abutment, all test piles and all raked piles.",
+      "PM monitoring on every pile, at least for the last 10 blows.",
+      "Test piles: the first in each pier; at least two at the first pier and one at each later pier.",
+      "Restrike: wait at least 12 h and drive at least 15 blows; the set is measured over the last 10."
+     ]
+    },
+    {
+     "h": "Tolerances and limits"
+    },
+    {
+     "list": [
+      "Pile bow ≤ 0.0007 × length; driving end square within 2 mm.",
+      "Pre-boring up to 3 m deep and 50 mm oversize without approval; deeper needs the Designer.",
+      "A pile must not finish more than 1.0 m above founding level without written approval.",
+      "No more than two splices in any 6 m length."
+     ]
+    },
+    {
+     "box": "money",
+     "title": "What protects you",
+     "p": "The 10% HSDT rarely holds because of the one-per-pier rule, so price more. Founding level changes under 1 m are variations. Repairing damaged piles is on you, and so is traffic control during lifting."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A steel pile reaches the required set 1.4 m above founding level. What do you do?",
+     "opts": [
+      "Accept it: it has capacity",
+      "Keep driving to founding level or nominal refusal",
+      "Cut it off"
+     ],
+     "a": 1,
+     "why": "It can't finish more than 1.0 m above without written approval."
+    },
+    {
+     "q": "Which set per blow is never accepted under MRTS66/65?",
+     "opts": [
+      "Less than 2.5 mm",
+      "Less than 5 mm",
+      "Less than 10 mm"
+     ],
+     "a": 0,
+     "why": "Nominal refusal is 2.5 mm/blow."
+    },
+    {
+     "q": "You priced HSDT at exactly 10%. Problem?",
+     "opts": [
+      "No",
+      "Yes: one per pier usually raises the frequency, and there's no extra payment",
+      "Only for concrete piles"
+     ],
+     "a": 1,
+     "why": "10% is often not achievable."
+    }
+   ],
+   "items": [
+    {
+     "id": "mrts6601",
+     "t": "MRTS66: pile head position tolerance",
+     "m": "75 mm in plan, and 20 mm/m from the specified rake"
+    },
+    {
+     "id": "mrts6602",
+     "t": "MRTS66: nominal refusal",
+     "m": "25 mm over 10 blows, 2.5 mm per blow"
+    },
+    {
+     "id": "mrts6603",
+     "t": "MRTS66: minimum HSDT",
+     "m": "At least 10%, plus one per pier or abutment, all test piles and all raked piles"
+    },
+    {
+     "id": "mrts6604",
+     "t": "MRTS66: does it cover marine structures?",
+     "m": "Not generally. Marine works usually sit in the MRTS300 series"
+    }
+   ],
+   "speak": [
+    "We never accept a set of less than two point five mil per blow.",
+    "The one per pier rule pushes the testing above ten percent, so we've priced more.",
+    "That founding level change is under a metre, so it's a variation."
+   ],
+   "links": [
+    {
+     "title": "TMR specifications, Category 2: Bridges, Marine and Structures",
+     "u": "https://www.tmr.qld.gov.au/business-industry/technical-standards-publications/specifications/2-bridges-marine-and-structures",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "mrts65",
+   "group": "spec",
+   "kind": "read",
+   "code": "65",
+   "color": "navy",
+   "title": "MRTS65 · Precast prestressed piles",
+   "blurb": "Covers the pile from loading at the manufacturer's yard until it is driven in place. Manufacture is under…",
+   "intro": "Covers the pile from loading at the manufacturer's yard until it is driven in place. Manufacture is under MRTS73. Base case: 550 mm octagonal piles.",
+   "blocks": [
+    {
+     "p": "Covers the pile from loading at the manufacturer's yard until it is driven in place. Manufacture is under MRTS73. Base case: 550 mm octagonal piles."
+    },
+    {
+     "h": "Inspection route"
+    },
+    {
+     "route": [
+      [
+       "Procedures and pads",
+       [
+        "HP1"
+       ]
+      ],
+      [
+       "Handling details",
+       [
+        "HP2",
+        "MS"
+       ]
+      ],
+      [
+       "Transport",
+       [
+        "HP3"
+       ]
+      ],
+      [
+       "Pile driving procedure",
+       [
+        "MS",
+        "HP4"
+       ]
+      ],
+      [
+       "Inspection and driving",
+       [
+        "HP5",
+        "HP6",
+        "HP8"
+       ]
+      ],
+      [
+       "Splice and epoxy",
+       [
+        "MS",
+        "WP2",
+        "HP9"
+       ]
+      ],
+      [
+       "Head stripping",
+       [
+        "WP1"
+       ]
+      ],
+      [
+       "Equipment removal",
+       [
+        "HP7"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "The numbers you need to know"
+    },
+    {
+     "nums": [
+      [
+       "7 days",
+       "minimum age to transport (and design f'c)"
+      ],
+      [
+       "0.21 L",
+       "lifting points from each end (L ≤ 28 m)"
+      ],
+      [
+       "≥ 15%",
+       "piles with HSDT, more than steel"
+      ],
+      [
+       "0.8 f'c",
+       "maximum compressive driving stress"
+      ],
+      [
+       "5 mm",
+       "heave that triggers a restrike"
+      ],
+      [
+       "75 mm",
+       "maximum deviation in plan"
+      ],
+      [
+       "60 MPa",
+       "epoxy strength before driving resumes"
+      ],
+      [
+       "24 working days",
+       "deadline for as-constructed records"
+      ]
+     ]
+    },
+    {
+     "h": "Testing"
+    },
+    {
+     "list": [
+      "HSDT at least 15%: two piles at the first pier, one at each later pier, all test piles and all raked piles.",
+      "Monitor heave of driven piles while neighbours are driven, measured to ±1 mm.",
+      "Splice epoxy (HP9): three specimens at 120 kN, diameter increase ≤ 1.0%."
+     ]
+    },
+    {
+     "h": "Limits that damage piles"
+    },
+    {
+     "list": [
+      "Handling: compression ≤ 0.5 f'c and tension ≤ 0.25√f'c, with a 50% dynamic increase.",
+      "Driving tension with a conforming hammer: ≤ 0.75 × initial prestress (0.82 with HSDT).",
+      "Pre-boring up to 55 mm over corner to corner; for the 550 octagonal, a 650 mm maximum hole.",
+      "Never weld near the strands. Splicing on site and lifting the pile as one unit is prohibited."
+     ]
+    },
+    {
+     "box": "money",
+     "title": "What protects you",
+     "p": "The hold point table's lead times don't match the text (21 days vs 18 working days). Raise the RFI at the start and plan to the longer one. Rejection of a cracked pile is the Administrator's call, and it is final."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "MRTS65 minimum HSDT?",
+     "opts": [
+      "10%",
+      "15%",
+      "25%"
+     ],
+     "a": 1,
+     "why": "More than steel piles."
+    },
+    {
+     "q": "A precast pile rises 6 mm while its neighbour is driven. What now?",
+     "opts": [
+      "Nothing",
+      "Restrike it with at least 15 blows",
+      "Reject it"
+     ],
+     "a": 1,
+     "why": "Heave over 5 mm triggers a restrike."
+    }
+   ],
+   "items": [
+    {
+     "id": "mrts6501",
+     "t": "MRTS65: minimum HSDT",
+     "m": "At least 15% of piles"
+    },
+    {
+     "id": "mrts6502",
+     "t": "MRTS65: minimum age to transport",
+     "m": "7 days and design f'c; to drive, 28-day f'c and at least 7 days"
+    },
+    {
+     "id": "mrts6503",
+     "t": "MRTS65: heave that triggers a restrike",
+     "m": "More than 5 mm, then at least 15 blows"
+    }
+   ],
+   "speak": [
+    "That pile heaved more than five mil, so we'll restrike it.",
+    "We plan to the longer lead time until the RFI is answered."
+   ],
+   "links": [
+    {
+     "title": "TMR specifications, Category 2: Bridges, Marine and Structures",
+     "u": "https://www.tmr.qld.gov.au/business-industry/technical-standards-publications/specifications/2-bridges-marine-and-structures",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "mrts63",
+   "group": "spec",
+   "kind": "read",
+   "code": "63",
+   "color": "navy",
+   "title": "MRTS63 · Cast-in-place piles",
+   "blurb": "Reinforced concrete piles in permanent steel liners, founded in competent material, usually rock. No…",
+   "intro": "Reinforced concrete piles in permanent steel liners, founded in competent material, usually rock. No bentonite, polymer or temporary liners. Concreted dry, unless dewatering fails.",
+   "blocks": [
+    {
+     "p": "Reinforced concrete piles in permanent steel liners, founded in competent material, usually rock. No bentonite, polymer or temporary liners. Concreted dry, unless dewatering fails."
+    },
+    {
+     "h": "Inspection route"
+    },
+    {
+     "route": [
+      [
+       "Procedure",
+       [
+        "MS",
+        "HP1"
+       ]
+      ],
+      [
+       "Geotech assessor and camera",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Liner WPS",
+       [
+        "HP2"
+       ]
+      ],
+      [
+       "Excavation and socket",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Geotechnical certification",
+       [
+        "HP3"
+       ]
+      ],
+      [
+       "Reinforcement",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Concreting and tremie",
+       [
+        "HP4",
+        "HP5"
+       ]
+      ],
+      [
+       "PIT testing",
+       [
+        "HP6"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "The numbers you need to know"
+    },
+    {
+     "nums": [
+      [
+       "28 days",
+       "procedure lead time (HP1)"
+      ],
+      [
+       "12 mm/min",
+       "water inflow that makes a pile wet"
+      ],
+      [
+       "24 h",
+       "past this after certification, re-certify"
+      ],
+      [
+       "≥ 2 m",
+       "tremie always embedded in concrete"
+      ],
+      [
+       "10 m/h",
+       "minimum concreting rate"
+      ],
+      [
+       "25%",
+       "piles with PIT per pier (minimum 1)"
+      ],
+      [
+       "0 to +5%",
+       "liner and socket diameter tolerance"
+      ],
+      [
+       "5 mm",
+       "pile top level tolerance"
+      ]
+     ]
+    },
+    {
+     "h": "Testing and inspection"
+    },
+    {
+     "list": [
+      "Certification by the Geotechnical Assessor (RPEQ, at least 5 years in bored piles, independent) before the cage goes in.",
+      "Test drilling below the base if the borelogs don't reach: at least 2.4 m or two diameters.",
+      "Low-strain PIT to AS 2159 cl. 8.8; the Administrator picks the piles.",
+      "No construction above cut-off until the PIT reports are approved (HP6)."
+     ]
+    },
+    {
+     "h": "Concrete in the pile"
+    },
+    {
+     "list": [
+      "Maximum 15 min between trucks and a rate of at least 10 m/h.",
+      "Stoppage over 45 min: let it set for 8 h and remove contaminated concrete (2 m or 2 diameters).",
+      "Tremie pulled out in the socket or bottom 2 m: remove everything, pull the cage, re-certify.",
+      "Overpour: remove at least 2 m or 2 diameters from the top."
+     ]
+    },
+    {
+     "box": "money",
+     "title": "What protects you",
+     "p": "Correcting an out-of-tolerance pile (more reinforcement, a bigger cap, another pile) is at the Contractor's cost. Pre-boring isn't paid separately. The Contractor cannot override the geotechnical assessor. As-constructed records within 28 days."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Water rises 20 mm/min over 15 minutes. What does that mean?",
+     "opts": [
+      "The pile is dry",
+      "The pile is wet: wet procedure and tremie (HP5)",
+      "Use bentonite"
+     ],
+     "a": 1,
+     "why": "Over 12 mm/min is a wet pile, and bentonite is prohibited."
+    },
+    {
+     "q": "A pier has 6 cast-in-place piles. Minimum PIT?",
+     "opts": [
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "why": "25% of 6 is 1.5, rounded up to 2."
+    },
+    {
+     "q": "A cast-in-place pile ends up 110 mm off position. Who pays to fix it?",
+     "opts": [
+      "The Principal",
+      "The Contractor",
+      "Split"
+     ],
+     "a": 1,
+     "why": "MRTS63 cl. 9."
+    }
+   ],
+   "items": [
+    {
+     "id": "mrts6301",
+     "t": "MRTS63: when is a pile wet?",
+     "m": "Water rises more than 12 mm/min, measured over at least 15 minutes"
+    },
+    {
+     "id": "mrts6302",
+     "t": "MRTS63: tremie embedment",
+     "m": "Always at least 2 m in the concrete"
+    },
+    {
+     "id": "mrts6303",
+     "t": "MRTS63: PIT frequency",
+     "m": "Minimum 1 pile or 25% per pier, whichever is greater"
+    },
+    {
+     "id": "mrts6304",
+     "t": "MRTS63: 24 h after certification",
+     "m": "The socket must be re-certified"
+    }
+   ],
+   "speak": [
+    "The inflow is over twelve mil a minute, so it's a wet pile and we'll pour by tremie.",
+    "It's been more than twenty-four hours since certification, so the socket needs re-certifying."
+   ],
+   "links": [
+    {
+     "title": "TMR specifications, Category 2: Bridges, Marine and Structures",
+     "u": "https://www.tmr.qld.gov.au/business-industry/technical-standards-publications/specifications/2-bridges-marine-and-structures",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "mrts70",
+   "group": "spec",
+   "kind": "read",
+   "code": "70",
+   "color": "navy",
+   "title": "MRTS70 · Concrete",
+   "blurb": "Normal class (Nx/y) and special class (Sx/y). Special class is mandatory for exposure B2 or higher and for a…",
+   "intro": "Normal class (Nx/y) and special class (Sx/y). Special class is mandatory for exposure B2 or higher and for a 100 year design life, so almost always in marine work.",
+   "blocks": [
+    {
+     "p": "Normal class (Nx/y) and special class (Sx/y). Special class is mandatory for exposure B2 or higher and for a 100 year design life, so almost always in marine work."
+    },
+    {
+     "h": "Inspection route"
+    },
+    {
+     "route": [
+      [
+       "Mix design",
+       [
+        "MS",
+        "HP1"
+       ]
+      ],
+      [
+       "Procedures",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Falsework and formwork",
+       [
+        "HP2",
+        "HP3"
+       ]
+      ],
+      [
+       "Placing",
+       [
+        "HP4",
+        "HP5",
+        "WP"
+       ]
+      ],
+      [
+       "Curing",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Formwork removal",
+       [
+        "HP6"
+       ]
+      ],
+      [
+       "Repairs and joints",
+       [
+        "HP",
+        "HP7"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "The numbers you need to know"
+    },
+    {
+     "nums": [
+      [
+       "10 to 35 °C",
+       "allowed concrete temperature at placement"
+      ],
+      [
+       "75 min",
+       "maximum time to transport and place (≤ 32 °C)"
+      ],
+      [
+       "0.9 f'c",
+       "one sample below this and it's rejected"
+      ],
+      [
+       "1.4 f'c",
+       "average of three above this without approval is also rejected"
+      ],
+      [
+       "+10 / −5 mm",
+       "cover tolerance"
+      ],
+      [
+       "7 days",
+       "minimum curing (14 for decks and slabs)"
+      ],
+      [
+       "0.15 mm",
+       "maximum unrepaired crack in C1 or higher"
+      ],
+      [
+       "10 L/m³",
+       "most water you can add, once, within 45 min"
+      ]
+     ]
+    },
+    {
+     "h": "Mix and exposure"
+    },
+    {
+     "list": [
+      "Minimums by exposure: B1 330 kg/m³ and w/c 0.50; B2 400 and 0.45; C1 450 and 0.40; C2 470 and 0.36.",
+      "Target strength: f'c + 1.65 s.",
+      "Nominal pile slump 180 mm dry, 180 to 200 mm wet; pile spread 500 to 600 mm.",
+      "Don't place if ambient may exceed 45 °C or formwork or reinforcement exceeds 55 °C."
+     ]
+    },
+    {
+     "h": "Placing and curing"
+    },
+    {
+     "list": [
+      "Layers ≤ 400 mm; vibrator positions ≤ 450 mm apart, 5 to 15 s each.",
+      "Drops over 2 m: use a tube or an approved method.",
+      "Side forms: 48 h (A), 72 h (B1/B2), 120 h (C1/C2); soffits 7 days.",
+      "Joints in C1/C2: wash with fresh water to remove salts just before casting."
+     ]
+    },
+    {
+     "box": "money",
+     "title": "What protects you",
+     "p": "If hardened concrete is rejected, all three options (remove and replace, replace, or strengthen) are at the Contractor's cost. A single element over 12 m³ in a day needs a standby truck. Concrete that is too strong can also be rejected."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "A truck arrives with concrete at 36 °C. What do you do?",
+     "opts": [
+      "Place it fast",
+      "Add water to cool it",
+      "Reject the load"
+     ],
+     "a": 2,
+     "why": "Above 35 °C the load is rejected."
+    },
+    {
+     "q": "Three samples average 1.5 f'c with no prior approval. Risk?",
+     "opts": [
+      "None, it's better",
+      "It can be rejected for over-strength",
+      "It only affects curing"
+     ],
+     "a": 1,
+     "why": "MRTS70 cl. 12.5(c)."
+    }
+   ],
+   "items": [
+    {
+     "id": "mrts7001",
+     "t": "MRTS70: concrete temperature at placement",
+     "m": "Between 10 and 35 °C"
+    },
+    {
+     "id": "mrts7002",
+     "t": "MRTS70: strength rejection",
+     "m": "Any sample < 0.9 f'c; average of 3 < f'c; average of 3 > 1.4 f'c without approval"
+    },
+    {
+     "id": "mrts7003",
+     "t": "MRTS70: cover tolerance",
+     "m": "+10 / −5 mm"
+    },
+    {
+     "id": "mrts7004",
+     "t": "MRTS70: minimum curing",
+     "m": "7 days; 14 days for decks and slabs"
+    }
+   ],
+   "speak": [
+    "That truck's at thirty-six degrees, so we're sending it back.",
+    "We can't add more water to fix the slump.",
+    "Wash the joint with fresh water before we pour, to get the salt off."
+   ],
+   "links": [
+    {
+     "title": "TMR specifications, Category 2: Bridges, Marine and Structures",
+     "u": "https://www.tmr.qld.gov.au/business-industry/technical-standards-publications/specifications/2-bridges-marine-and-structures",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "mrts78",
+   "group": "spec",
+   "kind": "read",
+   "code": "78",
+   "color": "navy",
+   "title": "MRTS78 · Fabrication of steelwork",
+   "blurb": "Covers shop fabrication, including pile liners and pile tubes. TMR registered fabricators only, in AS/NZS…",
+   "intro": "Covers shop fabrication, including pile liners and pile tubes. TMR registered fabricators only, in AS/NZS 5131 construction category CC2 or CC3.",
+   "blocks": [
+    {
+     "p": "Covers shop fabrication, including pile liners and pile tubes. TMR registered fabricators only, in AS/NZS 5131 construction category CC2 or CC3."
+    },
+    {
+     "h": "Inspection route"
+    },
+    {
+     "route": [
+      [
+       "Registered fabricator",
+       [
+        "HP1"
+       ]
+      ],
+      [
+       "Welding documents",
+       [
+        "HP2"
+       ]
+      ],
+      [
+       "Material certificates",
+       [
+        "HP3"
+       ]
+      ],
+      [
+       "Joint preparation",
+       [
+        "WP1",
+        "HP4"
+       ]
+      ],
+      [
+       "Welding and visual",
+       [
+        "HP5"
+       ]
+      ],
+      [
+       "NDT and weld maps",
+       [
+        "HP6",
+        "HP8"
+       ]
+      ],
+      [
+       "Blasting and galvanising",
+       [
+        "WP2",
+        "HP9"
+       ]
+      ],
+      [
+       "Bolt tensioning",
+       [
+        "HP10"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "The numbers you need to know"
+    },
+    {
+     "nums": [
+      [
+       "10 working days",
+       "lead time for fabricator approval"
+      ],
+      [
+       "5 working days",
+       "lead time for WPS/PQR and certificates"
+      ],
+      [
+       "3 working days",
+       "notice before each inspection"
+      ],
+      [
+       "10% UT",
+       "NDT on pile liners"
+      ],
+      [
+       "50% + 50%",
+       "UT + MT on pile tubes"
+      ],
+      [
+       "100%",
+       "NDT if defects exceed AS/NZS 1554 limits"
+      ],
+      [
+       "Sa 2.5",
+       "blast class before galvanising"
+      ],
+      [
+       "3 threads",
+       "minimum projecting past the nut"
+      ]
+     ]
+    },
+    {
+     "h": "Welding"
+    },
+    {
+     "list": [
+      "GP and SP to AS/NZS 1554.1; FP (fatigue) to AS/NZS 1554.5.",
+      "Welders qualified to AS/NZS 1554.1 cl. 4.12.2.3; ISO 9606.1 is not accepted.",
+      "Macro test per WPS every 12 months.",
+      "The welding supervisor must be available for all welding, including tacks."
+     ]
+    },
+    {
+     "h": "Material and shop"
+    },
+    {
+     "list": [
+      "Material to non-Australian standards (for example JIS) is non-conforming.",
+      "Sample testing: one per size and grade, or 2% of the material.",
+      "No cropping or shearing of sections or plate 12 mm and over; no punching over 12 mm thick."
+     ]
+    },
+    {
+     "box": "money",
+     "title": "What protects you",
+     "p": "Overseas fabrication may be cheaper, but you pay for the client's inspector there, welding must be inspected before shipping, and without traceability you test at a NATA lab at your cost. Confirm whether liner joint preparation is a hold or a witness point: the table and the text disagree."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Your fabricator offers cheaper JIS steel. What does MRTS78 say?",
+     "opts": [
+      "Fine with a certificate",
+      "Non-Australian standards are non-conforming",
+      "Only for secondary members"
+     ],
+     "a": 1,
+     "why": "MRTS78 cl. 9.1.2."
+    },
+    {
+     "q": "A welder holds AS/NZS ISO 9606.1. Valid for TMR?",
+     "opts": [
+      "Yes",
+      "No: AS/NZS 1554.1 cl. 4.12.2.3",
+      "Only for tacks"
+     ],
+     "a": 1,
+     "why": "MRTS78 doesn't accept ISO 9606.1."
+    }
+   ],
+   "items": [
+    {
+     "id": "mrts7801",
+     "t": "MRTS78: is ISO 9606.1 accepted for welders?",
+     "m": "No. Qualify to AS/NZS 1554.1 cl. 4.12.2.3"
+    },
+    {
+     "id": "mrts7802",
+     "t": "MRTS78: NDT on pile liners",
+     "m": "10% UT; pile tubes 50% UT + 50% MT"
+    }
+   ],
+   "speak": [
+    "That steel is to a Japanese standard, so under MRTS78 it's non-conforming.",
+    "Give us three working days' notice before each weld inspection."
+   ],
+   "links": [
+    {
+     "title": "TMR specifications, Category 2: Bridges, Marine and Structures",
+     "u": "https://www.tmr.qld.gov.au/business-industry/technical-standards-publications/specifications/2-bridges-marine-and-structures",
+     "k": "read"
+    }
+   ]
+  }
+ ]
+}

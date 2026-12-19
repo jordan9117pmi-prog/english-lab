@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const VOICE = "en-AU-NatashaNeural";
-const SPOKEN = new Set(["t", "ex", "pro", "site", "s", "a", "b", "ca", "cb", "noun", "verb", "say"]);
+const SPOKEN = new Set(["t", "ex", "pro", "site", "s", "a", "b", "ca", "cb", "noun", "verb", "say", "p", "speak"]);
 const EXTRA = ["G'day! Natasha here. Your Azure key is working."];
 const DRY = process.argv.includes("--dry");
 

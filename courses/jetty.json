@@ -1,0 +1,546 @@
+{
+ "id": "jetty",
+ "title": "Jetty",
+ "short": "Jetty",
+ "subtitle": "Superstructure and fender systems on piled jetties and ramps: the parts, the sequence and the conversations.",
+ "groups": [
+  {
+   "id": "vocab",
+   "title": "Vocabulary",
+   "blurb": "The words of the structure."
+  },
+  {
+   "id": "method",
+   "title": "How it's built",
+   "blurb": "The sequence, in plain English, with the lines to say."
+  },
+  {
+   "id": "people",
+   "title": "Talking to people",
+   "blurb": "Pro and Site talk versions."
+  }
+ ],
+ "modules": [
+  {
+   "id": "super",
+   "group": "vocab",
+   "kind": "vocab",
+   "code": "SUP",
+   "color": "sea",
+   "title": "Superstructure",
+   "blurb": "Headstocks, girders, planks, deck, bearings and fixings.",
+   "intro": "Headstocks, girders, planks, deck, bearings and fixings.",
+   "tip": "A headstock sits on the piles; girders or planks span between headstocks; the deck goes on top.",
+   "items": [
+    {
+     "id": "super01",
+     "t": "headstock",
+     "m": "Concrete beam across the top of the piles that carries the deck.",
+     "es": "cabezal",
+     "ex": "The [headstock] sits on two piles."
+    },
+    {
+     "id": "super02",
+     "t": "girder",
+     "m": "Beam spanning between headstocks.",
+     "es": "viga",
+     "ex": "Three [girders] per span at seventeen sixty centres."
+    },
+    {
+     "id": "super03",
+     "t": "plank",
+     "m": "Precast deck unit laid side by side to form the deck.",
+     "es": "losa prefabricada / placa",
+     "ex": "The [planks] butt up against each other."
+    },
+    {
+     "id": "super04",
+     "t": "deck panel",
+     "m": "Precast slab that forms the running surface.",
+     "es": "panel de tablero",
+     "ex": "Lift the [deck panel] onto the girders."
+    },
+    {
+     "id": "super05",
+     "t": "span",
+     "m": "The distance between two supports, or the part between them.",
+     "es": "vano",
+     "ex": "The seaward [span] is shorter."
+    },
+    {
+     "id": "super06",
+     "t": "bay",
+     "m": "The space between two lines of piles or headstocks.",
+     "es": "paño / crujía",
+     "ex": "Brace the first and last [bay]."
+    },
+    {
+     "id": "super07",
+     "t": "bearing",
+     "m": "Pad that transfers load between two members and allows movement.",
+     "es": "apoyo",
+     "ex": "A rubber [bearing] strip under each girder."
+    },
+    {
+     "id": "super08",
+     "t": "pile recess",
+     "m": "Pocket in the soffit of the headstock where the pile sits.",
+     "es": "cajeo del pilote",
+     "ex": "The pile goes into the [pile recess]."
+    },
+    {
+     "id": "super09",
+     "t": "grout",
+     "m": "Fluid cement mix that fills gaps and connections.",
+     "es": "mortero de relleno / grout",
+     "ex": "[Grout] the recess once the headstock is level."
+    },
+    {
+     "id": "super10",
+     "t": "stitch pour",
+     "m": "Small in-situ pour that joins precast units.",
+     "es": "hormigonado de unión",
+     "ex": "The [stitch pour] locks the planks together."
+    },
+    {
+     "id": "super11",
+     "t": "topping",
+     "m": "In-situ concrete layer on top of precast units.",
+     "es": "losa de compresión",
+     "ex": "There's no [topping] on this deck."
+    },
+    {
+     "id": "super12",
+     "t": "set-down",
+     "m": "Step down in a surface, for example a girder seat.",
+     "es": "rebaje",
+     "ex": "The girder sits on a fifty mil [set-down]."
+    },
+    {
+     "id": "super13",
+     "t": "crossfall",
+     "m": "Sideways slope for drainage.",
+     "es": "bombeo / pendiente transversal",
+     "ex": "The deck has a one percent [crossfall]."
+    },
+    {
+     "id": "super14",
+     "t": "kerb",
+     "m": "Raised edge along the deck.",
+     "es": "bordillo",
+     "ex": "The [kerb] stops vehicles going over the edge."
+    },
+    {
+     "id": "super15",
+     "t": "bollard",
+     "m": "Short post vessels tie their lines to.",
+     "es": "bolardo",
+     "ex": "The [bollard] is rated at twenty tonnes."
+    },
+    {
+     "id": "super16",
+     "t": "timber decking",
+     "m": "Hardwood boards fixed to bearers.",
+     "es": "entablado de madera",
+     "ex": "Fix the [timber decking] with stainless screws."
+    },
+    {
+     "id": "super17",
+     "t": "bearer",
+     "m": "Beam that supports decking or boards.",
+     "es": "durmiente / viga de apoyo",
+     "ex": "The [bearers] are two fifty by two fifty."
+    },
+    {
+     "id": "super18",
+     "t": "cast-in plate",
+     "m": "Steel plate cast into concrete for a later connection.",
+     "es": "placa embebida",
+     "ex": "Weld the bracket to the [cast-in plate]."
+    },
+    {
+     "id": "super19",
+     "t": "holding down bolt",
+     "m": "Bolt anchoring a member to the concrete below.",
+     "es": "perno de anclaje",
+     "ex": "Torque the [holding down bolts] after the grout cures."
+    },
+    {
+     "id": "super20",
+     "t": "tie-in",
+     "m": "Connection of the new structure to the existing one.",
+     "es": "empalme con la estructura existente",
+     "ex": "The [tie-in] to the old jetty is the last step."
+    },
+    {
+     "id": "super21",
+     "t": "bracing",
+     "m": "Members that stiffen the structure against sideways load.",
+     "es": "arriostramiento",
+     "ex": "The [bracing] replaces the raker piles."
+    },
+    {
+     "id": "super22",
+     "t": "expansion joint",
+     "m": "Gap that lets the structure move with temperature.",
+     "es": "junta de dilatación",
+     "ex": "Seal the [expansion joint] after the deck goes on."
+    }
+   ]
+  },
+  {
+   "id": "fender",
+   "group": "vocab",
+   "kind": "vocab",
+   "code": "FND",
+   "color": "coral",
+   "title": "Fender systems",
+   "blurb": "Fender piles, sleeves, cones, panels, chains and berthing energy.",
+   "intro": "Fender piles, sleeves, cones, panels, chains and berthing energy.",
+   "tip": "Fenders absorb the energy of the ship when it berths. Energy is the design word; reaction is what the structure feels.",
+   "items": [
+    {
+     "id": "fender01",
+     "t": "fender",
+     "m": "Device that absorbs the impact of a berthing vessel.",
+     "es": "defensa",
+     "ex": "The [fender] takes the hit, not the jetty."
+    },
+    {
+     "id": "fender02",
+     "t": "fender pile",
+     "m": "Pile that carries the fender and flexes on impact.",
+     "es": "pilote de defensa",
+     "ex": "Drive the [fender piles] after the headstocks."
+    },
+    {
+     "id": "fender03",
+     "t": "sleeve",
+     "m": "Tube placed over a pile, then grouted, to protect or connect it.",
+     "es": "camisa / manga",
+     "ex": "Lower the [sleeve] over the fender pile."
+    },
+    {
+     "id": "fender04",
+     "t": "cone fender",
+     "m": "Rubber fender shaped like a cone.",
+     "es": "defensa cónica",
+     "ex": "Bolt the [cone fender] to the cast-in plate."
+    },
+    {
+     "id": "fender05",
+     "t": "fender panel",
+     "m": "Steel frame faced with low-friction pads that the ship touches.",
+     "es": "panel de defensa",
+     "ex": "The [fender panel] spreads the load."
+    },
+    {
+     "id": "fender06",
+     "t": "UHMW-PE pad",
+     "m": "Ultra high molecular weight polyethylene facing, low friction.",
+     "es": "placa de polietileno UHMW",
+     "ex": "Replace the worn [UHMW-PE pads]."
+    },
+    {
+     "id": "fender07",
+     "t": "rubbing strip",
+     "m": "Wearing strip along the face of a pile or sleeve.",
+     "es": "banda de roce",
+     "ex": "The [rubbing strip] comes fitted from the shop."
+    },
+    {
+     "id": "fender08",
+     "t": "waler",
+     "m": "Horizontal beam along the face of the fender system.",
+     "es": "larguero de defensa",
+     "ex": "The [waler] ties the fender piles together."
+    },
+    {
+     "id": "fender09",
+     "t": "chain",
+     "m": "Restraining chain that controls fender movement.",
+     "es": "cadena",
+     "ex": "The weight [chain] holds the panel up."
+    },
+    {
+     "id": "fender10",
+     "t": "shear chain",
+     "m": "Chain that resists sideways movement of the panel.",
+     "es": "cadena de cortante",
+     "ex": "Tension the [shear chains] evenly."
+    },
+    {
+     "id": "fender11",
+     "t": "berthing energy",
+     "m": "Energy of the vessel that the fender must absorb.",
+     "es": "energía de atraque",
+     "ex": "[Berthing energy] sets the fender size."
+    },
+    {
+     "id": "fender12",
+     "t": "reaction",
+     "m": "Force the fender passes into the structure.",
+     "es": "reacción",
+     "ex": "Check the [reaction] against the headstock design."
+    },
+    {
+     "id": "fender13",
+     "t": "deflection",
+     "m": "How far the fender compresses.",
+     "es": "deflexión",
+     "ex": "At rated energy the [deflection] is about half the height."
+    },
+    {
+     "id": "fender14",
+     "t": "berthing face",
+     "m": "The line the vessel lands against.",
+     "es": "paramento de atraque",
+     "ex": "Keep the [berthing face] straight and flush."
+    },
+    {
+     "id": "fender15",
+     "t": "splash zone",
+     "m": "Zone just above the water hit by waves and spray.",
+     "es": "zona de salpicadura",
+     "ex": "Wrap the piles through the [splash zone]."
+    },
+    {
+     "id": "fender16",
+     "t": "supercone",
+     "m": "A type of cone fender.",
+     "es": "defensa supercono",
+     "ex": "The [supercone] arrives with its frontal frame."
+    }
+   ]
+  },
+  {
+   "id": "jbuild",
+   "group": "method",
+   "kind": "read",
+   "code": "SEQ",
+   "color": "navy",
+   "title": "Building a piled jetty",
+   "blurb": "The usual sequence for a piled jetty with precast superstructure.",
+   "intro": "The usual sequence for a piled jetty with precast superstructure.",
+   "blocks": [
+    {
+     "p": "A piled jetty is usually built from the shore out, or from the existing structure seaward, so each finished part gives access to the next. The method below is a general sequence; every job follows its own drawings and lift studies."
+    },
+    {
+     "route": [
+      [
+       "Mobilise barges and plant",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Drive and test the piles",
+       [
+        "WP"
+       ]
+      ],
+      [
+       "Drill and socket if needed",
+       [
+        "HP"
+       ]
+      ],
+      [
+       "Cut off and prepare the pile heads",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Fit the pile wrap",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Lift the headstocks and grout",
+       [
+        "WP"
+       ]
+      ],
+      [
+       "Lift girders or planks",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Deck, kerbs, bollards and fixings",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Fender piles, sleeves and panels",
+       [
+        "WP"
+       ]
+      ],
+      [
+       "Tie in and final survey",
+       [
+        "HP"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "Key points"
+    },
+    {
+     "list": [
+      "Lift studies govern every precast lift: weight, radius, rigging and wind limit.",
+      "Headstocks sit on packers at the right level before the recess is grouted.",
+      "Girders bear on rubber strips and are held by shear keys.",
+      "Fender piles go in after the superstructure, so the crane can reach and the frame can bear on the finished structure.",
+      "The final survey records levels, positions and alignment for the as-built."
+     ]
+    },
+    {
+     "box": "key",
+     "title": "Say it on site",
+     "p": "Every lift has its own study. If the wind goes over the limit or the radius changes, we stop and check it again."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why are fender piles usually driven after the superstructure?",
+     "opts": [
+      "They are cheaper later",
+      "Access and reach from the finished structure",
+      "The designer forgets them"
+     ],
+     "a": 1,
+     "why": "The crane and the guide can work from the finished deck."
+    },
+    {
+     "q": "What sets the level of a headstock before grouting?",
+     "opts": [
+      "The grout",
+      "Packers",
+      "The bearings"
+     ],
+     "a": 1,
+     "why": "Set on packers, then grout the recess."
+    }
+   ],
+   "items": [
+    {
+     "id": "jbuild01",
+     "t": "Typical jetty build direction",
+     "m": "From the shore or the existing structure seaward"
+    },
+    {
+     "id": "jbuild02",
+     "t": "What a lift study covers",
+     "m": "Weight, radius, rigging, capacity, wind limit"
+    }
+   ],
+   "speak": [
+    "We build from the existing jetty seaward, so each span gives us access to the next.",
+    "The headstock sits on packers at level before we grout the recess.",
+    "Fender piles go in last, once the superstructure is finished."
+   ],
+   "links": []
+  },
+  {
+   "id": "jpeople",
+   "group": "people",
+   "kind": "people",
+   "code": "JTP",
+   "color": "steel",
+   "title": "On the jetty",
+   "blurb": "The crane crew and the precaster: lift days and precast deliveries.",
+   "intro": "The crane crew and the precaster: lift days and precast deliveries.",
+   "tip": "For lift days, confirm the four things: weight, radius, wind, and who has the radio.",
+   "items": [
+    {
+     "id": "jpeople01",
+     "reg": "pro",
+     "t": "What's the lift weight",
+     "m": "Confirming the weight.",
+     "es": "¿Cuánto pesa el izaje?",
+     "ex": "[What's the lift weight] with the rigging?"
+    },
+    {
+     "id": "jpeople02",
+     "reg": "pro",
+     "t": "Is it inside the chart at that radius",
+     "m": "Checking capacity.",
+     "es": "¿Está dentro de la tabla a ese radio?",
+     "ex": "[Is it inside the chart at that radius]?"
+    },
+    {
+     "id": "jpeople03",
+     "reg": "pro",
+     "t": "When can you deliver",
+     "m": "Asking for delivery dates.",
+     "es": "¿Cuándo pueden entregar?",
+     "ex": "[When can you deliver] the first two headstocks?"
+    },
+    {
+     "id": "jpeople04",
+     "reg": "pro",
+     "t": "Have the units been inspected",
+     "m": "Checking quality before dispatch.",
+     "es": "¿Se inspeccionaron las piezas?",
+     "ex": "[Have the units been inspected] before loading?"
+    },
+    {
+     "id": "jpeople05",
+     "reg": "site",
+     "t": "Take it up slow",
+     "m": "Lift slowly.",
+     "es": "Súbelo despacio",
+     "ex": "[Take it up slow], it's swinging a bit."
+    },
+    {
+     "id": "jpeople06",
+     "reg": "site",
+     "t": "Down a touch",
+     "m": "Lower slightly.",
+     "es": "Baja un poco",
+     "ex": "[Down a touch]… stop."
+    },
+    {
+     "id": "jpeople07",
+     "reg": "site",
+     "t": "All stop",
+     "m": "Stop all movement.",
+     "es": "Paren todo",
+     "ex": "[All stop]! Check the tag line."
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "jpeople-s1",
+     "s": "Confirm a headstock lift with the crane operator.",
+     "pro": "Tomorrow we lift headstock three. It's thirty-four tonnes with the rigging, at eighteen metres radius, which is about seventy percent of the chart. Wind limit is twenty knots. The dogman has the radio and two tag lines go on. Any concerns?",
+     "site": "Headstock three tomorrow. Thirty-four tonne with rigging, eighteen metres out, about seventy percent. Twenty knots max. Dogman's on the radio, two tag lines. All good?",
+     "keys": [
+      "It's … with the rigging",
+      "at … radius",
+      "Wind limit is"
+     ]
+    },
+    {
+     "id": "jpeople-s2",
+     "s": "A precast unit arrives with a chipped corner. Talk to the precaster.",
+     "pro": "The second headstock arrived with a chipped corner, about a hundred mil long, on the top edge. I've sent photos. Before we lift it, could you propose a repair method and confirm it with the designer?",
+     "site": "Headstock two turned up with a chip on the top corner, about a hundred mil. Photos are in your inbox. Can you send a repair method and run it past the designer before we lift it?",
+     "keys": [
+      "arrived with",
+      "I've sent photos",
+      "propose a repair method"
+     ]
+    }
+   ]
+  }
+ ]
+}

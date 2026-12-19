@@ -1,0 +1,382 @@
+{
+ "id": "revetment",
+ "title": "Revetment",
+ "short": "Revetment",
+ "subtitle": "Rock revetments and slope protection: the parts, the placing sequence, survey and the conversations.",
+ "groups": [
+  {
+   "id": "vocab",
+   "title": "Vocabulary",
+   "blurb": "The words of the structure."
+  },
+  {
+   "id": "method",
+   "title": "How it's built",
+   "blurb": "The sequence, in plain English, with the lines to say."
+  },
+  {
+   "id": "people",
+   "title": "Talking to people",
+   "blurb": "Pro and Site talk versions."
+  }
+ ],
+ "modules": [
+  {
+   "id": "rock",
+   "group": "vocab",
+   "kind": "vocab",
+   "code": "RCK",
+   "color": "sea",
+   "title": "Rock and slopes",
+   "blurb": "Armour, underlayer, filter, toe, crest, grading and placement.",
+   "intro": "Armour, underlayer, filter, toe, crest, grading and placement.",
+   "tip": "From the bottom up: geotextile, underlayer, armour. Rock is ordered by mass grading, not by size.",
+   "items": [
+    {
+     "id": "rock01",
+     "t": "revetment",
+     "m": "Sloping rock structure that protects the shore from waves.",
+     "es": "revestimiento / enrocado",
+     "ex": "The [revetment] protects the ramp abutment."
+    },
+    {
+     "id": "rock02",
+     "t": "armour",
+     "m": "The large outer layer of rock that takes the waves.",
+     "es": "coraza",
+     "ex": "The [armour] is one to two tonne rock."
+    },
+    {
+     "id": "rock03",
+     "t": "underlayer",
+     "m": "Smaller rock under the armour.",
+     "es": "capa inferior / subcapa",
+     "ex": "Place the [underlayer] before the armour."
+    },
+    {
+     "id": "rock04",
+     "t": "core",
+     "m": "Inner fill of a breakwater or revetment.",
+     "es": "núcleo",
+     "ex": "The [core] is quarry run."
+    },
+    {
+     "id": "rock05",
+     "t": "filter layer",
+     "m": "Layer that stops fine material washing out.",
+     "es": "capa filtro",
+     "ex": "The geotextile acts as the [filter layer]."
+    },
+    {
+     "id": "rock06",
+     "t": "geotextile",
+     "m": "Fabric laid under the rock as a filter.",
+     "es": "geotextil",
+     "ex": "Overlap the [geotextile] by at least half a metre."
+    },
+    {
+     "id": "rock07",
+     "t": "toe",
+     "m": "The bottom edge of the revetment.",
+     "es": "pie",
+     "ex": "Dig the [toe] in below the seabed."
+    },
+    {
+     "id": "rock08",
+     "t": "crest",
+     "m": "The top edge of the revetment.",
+     "es": "coronamiento",
+     "ex": "The [crest] level is RL three point five."
+    },
+    {
+     "id": "rock09",
+     "t": "berm",
+     "m": "Flat step in the slope.",
+     "es": "berma",
+     "ex": "There's a small [berm] at the toe."
+    },
+    {
+     "id": "rock10",
+     "t": "batter",
+     "m": "Slope expressed as horizontal to vertical.",
+     "es": "talud",
+     "ex": "The [batter] is one and a half to one."
+    },
+    {
+     "id": "rock11",
+     "t": "grading",
+     "m": "The range of rock masses specified.",
+     "es": "granulometría / gradación",
+     "ex": "Check the [grading] against the spec."
+    },
+    {
+     "id": "rock12",
+     "t": "rock mass",
+     "m": "Weight of an individual rock.",
+     "es": "masa de roca",
+     "ex": "The biggest [rock mass] is two point two tonnes."
+    },
+    {
+     "id": "rock13",
+     "t": "angularity",
+     "m": "How sharp-edged the rock is; angular rock interlocks better.",
+     "es": "angulosidad",
+     "ex": "Rounded rock fails the [angularity] requirement."
+    },
+    {
+     "id": "rock14",
+     "t": "interlock",
+     "m": "How the rocks lock together.",
+     "es": "trabazón",
+     "ex": "Place each rock for good [interlock]."
+    },
+    {
+     "id": "rock15",
+     "t": "two-layer armour",
+     "m": "Armour placed two rocks thick.",
+     "es": "coraza de dos capas",
+     "ex": "It's a [two-layer armour] at the toe."
+    },
+    {
+     "id": "rock16",
+     "t": "placement",
+     "m": "Putting each rock in position, not dumping.",
+     "es": "colocación",
+     "ex": "Individual [placement] for the armour."
+    },
+    {
+     "id": "rock17",
+     "t": "profile",
+     "m": "The shape of the slope to the design section.",
+     "es": "perfil",
+     "ex": "Trim the [profile] before the geotextile."
+    },
+    {
+     "id": "rock18",
+     "t": "stockpile",
+     "m": "Rock stored on site before placing.",
+     "es": "acopio",
+     "ex": "Keep the [stockpile] clear of the access road."
+    },
+    {
+     "id": "rock19",
+     "t": "rock grab",
+     "m": "Excavator attachment that picks up single rocks.",
+     "es": "pinza para rocas",
+     "ex": "Use the [rock grab] for the armour."
+    },
+    {
+     "id": "rock20",
+     "t": "rock bin",
+     "m": "Steel bin used to lift rock with a crane.",
+     "es": "canasto para roca",
+     "ex": "The [rock bin] is certified for nine hundred kilos per rock."
+    },
+    {
+     "id": "rock21",
+     "t": "scour",
+     "m": "Erosion of the seabed by waves or currents.",
+     "es": "socavación",
+     "ex": "The toe protects against [scour]."
+    },
+    {
+     "id": "rock22",
+     "t": "overtopping",
+     "m": "Waves running over the crest.",
+     "es": "rebase",
+     "ex": "Raise the crest to cut [overtopping]."
+    }
+   ]
+  },
+  {
+   "id": "rbuild",
+   "group": "method",
+   "kind": "read",
+   "code": "SEQ",
+   "color": "navy",
+   "title": "Building a revetment",
+   "blurb": "The usual sequence for a rock revetment, with survey checks.",
+   "intro": "The usual sequence for a rock revetment, with survey checks.",
+   "blocks": [
+    {
+     "p": "A rock revetment is built from the toe up. Each layer is surveyed before the next one covers it, because once it is buried nobody can check it."
+    },
+    {
+     "route": [
+      [
+       "Survey the existing profile",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Remove existing rock and excavate the toe",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Trim the slope to profile",
+       [
+        "WP"
+       ]
+      ],
+      [
+       "Lay the geotextile with overlaps",
+       [
+        "WP"
+       ]
+      ],
+      [
+       "Place the underlayer",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Place the armour from the toe up",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Crest and transitions",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Final cross-section survey",
+       [
+        "HP"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "Key points"
+    },
+    {
+     "list": [
+      "Cross-sections at a set interval, extended past each end, record each layer before it is covered.",
+      "Geotextile goes on a trimmed profile, with overlaps and without tears, and is covered the same day.",
+      "Armour is placed rock by rock for interlock, not dumped.",
+      "Rock is checked against the grading, mass and angularity requirements before it is placed.",
+      "Near piles, rock is placed with extra care so it does not rest on or damage the piles."
+     ]
+    },
+    {
+     "box": "key",
+     "title": "Say it on site",
+     "p": "Survey the layer before you cover it. Once the armour is on, we can't check the underlayer any more."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why survey each layer before the next?",
+     "opts": [
+      "It looks good",
+      "Once covered, it can't be checked",
+      "Only the crest matters"
+     ],
+     "a": 1,
+     "why": "The cross-sections are the record."
+    },
+    {
+     "q": "How is armour rock placed?",
+     "opts": [
+      "Dumped from the truck",
+      "Rock by rock for interlock",
+      "Pushed with a dozer"
+     ],
+     "a": 1,
+     "why": "Individual placement."
+    }
+   ],
+   "items": [
+    {
+     "id": "rbuild01",
+     "t": "Revetment build direction",
+     "m": "From the toe up"
+    },
+    {
+     "id": "rbuild02",
+     "t": "Geotextile rule",
+     "m": "Trimmed profile, overlaps, no tears, covered the same day"
+    }
+   ],
+   "speak": [
+    "We survey each layer before we cover it.",
+    "Place the armour rock by rock, don't dump it.",
+    "Take extra care near the piles, nothing rests on them."
+   ],
+   "links": []
+  },
+  {
+   "id": "rpeople",
+   "group": "people",
+   "kind": "people",
+   "code": "RVP",
+   "color": "reef",
+   "title": "On the revetment",
+   "blurb": "The excavator operator, the rock supplier and the surveyor.",
+   "intro": "The excavator operator, the rock supplier and the surveyor.",
+   "tip": "With rock, talk in tonnes and gradings, not \"big\" and \"small\".",
+   "items": [
+    {
+     "id": "rpeople01",
+     "reg": "pro",
+     "t": "Is the rock to the grading",
+     "m": "Checking supply.",
+     "es": "¿La roca cumple la gradación?",
+     "ex": "[Is the rock to the grading] on the delivery note?"
+    },
+    {
+     "id": "rpeople02",
+     "reg": "pro",
+     "t": "We've had a few undersize",
+     "m": "Reporting a problem.",
+     "es": "Llegaron algunas bajo tamaño",
+     "ex": "[We've had a few undersize] rocks in the last load."
+    },
+    {
+     "id": "rpeople03",
+     "reg": "site",
+     "t": "Tuck that one in",
+     "m": "Place it tighter.",
+     "es": "Mete esa más",
+     "ex": "[Tuck that one in] under the next one."
+    },
+    {
+     "id": "rpeople04",
+     "reg": "site",
+     "t": "Leave it there",
+     "m": "Don't move it.",
+     "es": "Déjala ahí",
+     "ex": "That's good, [leave it there]."
+    },
+    {
+     "id": "rpeople05",
+     "reg": "site",
+     "t": "Keep it off the piles",
+     "m": "Don't touch the piles.",
+     "es": "No toques los pilotes",
+     "ex": "Easy, [keep it off the piles]."
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "rpeople-s1",
+     "s": "The rock supplier's last load had too many small rocks. Raise it.",
+     "pro": "The last load had quite a few rocks under the minimum mass for the armour grading. We've set them aside for the underlayer. Could you check the screening at the quarry and send the grading test for the next load?",
+     "site": "Last load had a fair few undersize for the armour. We've put them aside for the underlayer. Can you check the screening and send the grading results for the next one?",
+     "keys": [
+      "under the minimum mass",
+      "We've set them aside",
+      "send the grading test"
+     ]
+    }
+   ]
+  }
+ ]
+}

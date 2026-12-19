@@ -26,13 +26,21 @@ const ico = n => el("span", { class: "ico", html: ICON[n] });
 
 /* ---------------- data ---------------- */
 async function loadJSON(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
+const CACHE = {};
+async function fetchCourse(meta) {
+  if (CACHE[meta.id]) return CACHE[meta.id];
+  const c = await loadJSON(meta.file); CACHE[meta.id] = c;
+  for (const m of c.modules) for (const it of m.items || []) ITEMS.set(c.id + ":" + it.id, { item: it, mod: m, course: c });
+  return c;
+}
+async function loadAllCourses() { await Promise.all(COURSES.filter(c => c.status === "ready").map(c => fetchCourse(c).catch(e => console.warn(c.id, e)))); }
 async function loadCourse(id) {
   const meta = COURSES.find(c => c.id === id && c.status === "ready") || COURSES.find(c => c.status === "ready");
-  C = await loadJSON(meta.file); S.course = C.id; saveSettings();
-  for (const m of C.modules) for (const it of m.items || []) ITEMS.set(C.id + ":" + it.id, { item: it, mod: m, course: C });
+  C = await fetchCourse(meta); S.course = C.id; saveSettings();
 }
 const keyOf = (it) => C.id + ":" + it.id;
 const modById = id => C.modules.find(m => m.id === id);
+const exOf = it => it.ex || null;
 const learnedIn = m => (m.items || []).filter(it => isLearned(keyOf(it))).length;
 
 /* ---------------- small components ---------------- */
@@ -170,17 +178,17 @@ function runQs(box, qs, { intro, xpEach = 3, onAnswer, onDone, doneLabel } = {})
 }
 
 /* question builders from items */
-function qMeaning(it, pool) { const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.m !== it.m), 3)]); return { prompt: el("span", null, "What does ", el("b", null, "“" + it.t + "”"), " mean?"), opts: o.map(x => x.m), a: o.indexOf(it), why: it.ex, after: it.ex, key: keyOf(it) }; }
-function qTerm(it, pool) { const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.t !== it.t), 3)]); return { prompt: "Which one means: " + it.m, opts: o.map(x => x.t), a: o.indexOf(it), why: it.ex, after: it.ex, key: keyOf(it) }; }
-function qSpanish(it, pool) { if (!it.es) return qTerm(it, pool); const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.t !== it.t), 3)]); return { prompt: el("span", null, "How do you say ", el("b", null, "“" + it.es + "”"), " on site?"), opts: o.map(x => x.t), a: o.indexOf(it), why: it.ex, after: it.ex, key: keyOf(it) }; }
+function qMeaning(it, pool) { const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.m !== it.m), 3)]); return { prompt: el("span", null, "What does ", el("b", null, "“" + it.t + "”"), " mean?"), opts: o.map(x => x.m), a: o.indexOf(it), why: it.ex || it.m, after: it.ex || null, key: keyOf(it) }; }
+function qTerm(it, pool) { const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.t !== it.t), 3)]); return { prompt: "Which one means: " + it.m, opts: o.map(x => x.t), a: o.indexOf(it), why: it.ex || it.m, after: it.ex || null, key: keyOf(it) }; }
+function qSpanish(it, pool) { if (!it.es) return qTerm(it, pool); const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.t !== it.t), 3)]); return { prompt: el("span", null, "How do you say ", el("b", null, "“" + it.es + "”"), " on site?"), opts: o.map(x => x.t), a: o.indexOf(it), why: it.ex || it.m, after: it.ex || null, key: keyOf(it) }; }
 function qFill(it, pool) {
   const ans = answerOf(it.ex); if (!ans) return qMeaning(it, pool);
   const others = [...new Set(pool.map(x => answerOf(x.ex)).filter(a => a && a.toLowerCase() !== ans.toLowerCase()))];
   const o = shuffle([ans, ...pickN(others, 3)]); const parts = it.ex.split(/\[[^\]]+\]/);
   return { prompt: el("span", null, parts[0], el("span", { class: "blank" }, "_____"), parts[1] || ""), opts: o, a: o.indexOf(ans), why: it.m, after: it.ex, key: keyOf(it) };
 }
-function qHear(it, pool) { const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.m !== it.m), 3)]); return { say: it.ex, prompt: "What does the speaker mean?", opts: o.map(x => x.m), a: o.indexOf(it), why: it.ex, key: keyOf(it) }; }
-const qDict = (it) => ({ type: "dict", say: it.ex, prompt: "Type exactly what you hear.", key: keyOf(it), why: it.ex });
+function qHear(it, pool) { if (!it.ex) return qMeaning(it, pool); const o = shuffle([it, ...pickN(pool.filter(x => x !== it && x.m !== it.m), 3)]); return { say: it.ex, prompt: "What does the speaker mean?", opts: o.map(x => x.m), a: o.indexOf(it), why: it.ex, key: keyOf(it) }; }
+const qDict = (it) => !it.ex ? null : ({ type: "dict", say: it.ex, prompt: "Type exactly what you hear.", key: keyOf(it), why: it.ex });
 const builders = [qMeaning, qFill, qTerm, qSpanish];
 const gradeQ = (q, ok) => { if (q.key && isLearned(q.key)) srsGrade(q.key, ok); save(); };
 
@@ -196,11 +204,11 @@ function runCards(box, keys, { onDone, intro } = {}) {
     const card = el("button", { class: "fc" + (flipped ? " flip" : ""), type: "button", "aria-label": "Flashcard. Tap to flip." },
       el("div", { class: "fin" },
         el("div", { class: "face ffront" }, lvlTag(it), el("div", { class: "fterm" }, it.t), el("div", { class: "hint" }, "Say what it means, then tap")),
-        el("div", { class: "face fback" }, el("div", { class: "fmean" }, it.m), it.es ? el("div", { class: "fes" }, it.es) : null, el("div", { class: "fex" }, marked(it.ex)))));
-    card.addEventListener("click", () => { flipped = !flipped; card.classList.toggle("flip", flipped); if (flipped) say(it.ex); });
+        el("div", { class: "face fback" }, el("div", { class: "fmean" }, it.m), it.es ? el("div", { class: "fes" }, it.es) : null, it.ex ? el("div", { class: "fex" }, marked(it.ex)) : null)));
+    card.addEventListener("click", () => { flipped = !flipped; card.classList.toggle("flip", flipped); if (flipped) say(it.ex || it.m); });
     const grade = ok => { srsGrade(keys[i], ok); if (ok) addXP(2); else save(); i++; flipped = false; draw(); };
     stage.append(el("div", { class: "qtop" }, el("span", null, (i + 1) + " / " + keys.length), bar(i / keys.length * 100)), card,
-      el("div", { class: "ctrl center" }, playBtn(it.t), playBtn(it.ex, { slow: true }), el("button", { class: "btn", type: "button", onclick: () => grade(false) }, "↺ Again"), el("button", { class: "btn primary", type: "button", onclick: () => grade(true) }, "✓ Got it")));
+      el("div", { class: "ctrl center" }, playBtn(it.t), playBtn(it.ex || it.m, { slow: true }), el("button", { class: "btn", type: "button", onclick: () => grade(false) }, "↺ Again"), el("button", { class: "btn primary", type: "button", onclick: () => grade(true) }, "✓ Got it")));
   }
   draw();
 }
@@ -285,7 +293,7 @@ function viewToday() {
           el("div", { class: "m1" }, ico("flame"), el("b", null, streak()), el("span", null, "day streak")),
           el("div", { class: "m1" }, el("b", null, r.name), el("span", null, P.xp + " XP" + (r.next ? " · " + r.need + " to " + r.next : "")), bar(r.pct))))),
     el("div", { class: "grid3" },
-      el("a", { class: "card tile", href: "#m/" + fm.id + "/learn" }, el("span", { class: "eyebrow" }, "Continue"), el("h3", null, fm.title), el("p", { class: "muted" }, learnedIn(fm) + " of " + (fm.items || []).length + " learned"), bar(learnedIn(fm) / Math.max(1, (fm.items || []).length) * 100)),
+      el("a", { class: "card tile", href: "#m/" + fm.id + "/" + (fm.kind === "read" ? "read" : fm.kind === "people" ? "phrases" : "learn") }, el("span", { class: "eyebrow" }, "Continue"), el("h3", null, fm.title), el("p", { class: "muted" }, learnedIn(fm) + " of " + (fm.items || []).length + " learned"), bar(learnedIn(fm) / Math.max(1, (fm.items || []).length) * 100)),
       el("a", { class: "card tile", href: "#lab" }, el("span", { class: "eyebrow" }, "Pronunciation Lab"), el("h3", null, wp ? "Weakest sound: " + wp.k : "Find your weak sounds"), el("p", { class: "muted" }, wp ? wp.avg + "% average, e.g. " + wp.eg.slice(0, 3).join(", ") : hasAzure() ? "Record a few sets and your weak sounds show up here." : "Add your Azure key in Me → Settings.")),
       el("a", { class: "card tile", href: "#review" }, el("span", { class: "eyebrow" }, "Review"), el("h3", null, due ? due + " due now" : "All caught up"), el("p", { class: "muted" }, weakWords().length + " tricky words from dictation"))),
     !hasAzure() ? el("div", { class: "card warn" }, el("b", null, "Azure isn't connected yet. "), "Audio uses your device's voice and there's no pronunciation score. ", el("a", { href: "#me" }, "Add your key in Settings.")) : null
@@ -314,6 +322,12 @@ function recentPool(n) {
   const keys = Object.keys(P.srs).filter(k => ITEMS.has(k)).sort((a, b) => (P.srs[b].seen || 0) - (P.srs[a].seen || 0));
   return keys.slice(0, n).map(k => ITEMS.get(k).item);
 }
+function sessionLines(pool, n) {
+  const out = pickN(pool.filter(exOf), n).map(it => ({ text: it.ex, key: keyOf(it), ikey: keyOf(it) }));
+  if (out.length < n) { const fm = focusModule(); pickN(fm.speak || [], n - out.length).forEach((ln, i) => out.push({ text: ln, key: C.id + ":" + fm.id + ":sp" + (fm.speak || []).indexOf(ln) })); }
+  if (out.length < n) pickN(C.modules.flatMap(m => (m.items || []).filter(exOf)), n - out.length).forEach(it => out.push({ text: it.ex, key: keyOf(it), ikey: keyOf(it) }));
+  return out;
+}
 function viewSession() {
   document.title = "Session · English Lab";
   if (!SESSION) SESSION = buildSession();
@@ -333,25 +347,25 @@ function viewSession() {
   const pool = (s.fresh.length ? s.fresh : []).concat(recentPool(10)).filter((x, i, a) => a.indexOf(x) === i);
   if (step.id === "review") runCards(body, step.due, { intro: "Cards due today. Say the meaning out loud before you flip.", onDone: st => st.append(el("div", { class: "ctrl center" }, nextBtn())) });
   else if (step.id === "new") {
-    body.append(el("p", { class: "muted" }, "Listen, say each one out loud, then check the example. They join your review cards when you finish."));
+    body.append(el("p", { class: "muted" }, step.mod.kind === "read" ? "Key facts from " + step.mod.title + ". Read the chapter for the full picture, then say each one out loud." : "Listen, say each one out loud, then check the example. They join your review cards when you finish."));
+    if (step.mod.kind === "read") body.append(el("div", { class: "ctrl" }, el("a", { class: "btn small", href: "#m/" + step.mod.id + "/read" }, "Open the chapter")));
     body.append(el("div", { class: "items" }, step.fresh.map(it => itemCard(it, step.mod, { noAdd: true }))));
     body.append(el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", onclick: () => { step.fresh.forEach(it => srsLearn(keyOf(it))); addXP(step.fresh.length * 2); s.i++; route(); scrollTo(0, 0); } }, "Got them, add to my review →")));
   }
   else if (step.id === "quiz") {
     const src = pool.length >= 4 ? pool : (focusModule().items || []);
     const full = src.length >= 4 ? src : C.modules.flatMap(m => m.items || []);
-    const qs = pickN(src, Math.min(6, src.length)).map((it, n) => builders[n % builders.length](it, full));
+    const fmq = (focusModule().quiz || []).map(modQ);
+    const qs = shuffle(pickN(fmq, 3).concat(pickN(src, Math.min(6, src.length) - Math.min(3, fmq.length)).map((it, n) => builders[n % builders.length](it, full))));
     runQs(body, qs, { onAnswer: gradeQ, onDone: (sc, pct, st) => st.append(el("div", { class: "ctrl center" }, nextBtn())) });
   }
   else if (step.id === "speak") {
-    const lines = pickN(pool.length ? pool : (focusModule().items || []), 3);
     body.append(el("p", { class: "muted" }, "Listen, then say it with the same rhythm. Aim for 80 or more. Tap red words to hear them alone."));
-    lines.forEach(it => body.append(speakCard(it.ex, { key: keyOf(it) })));
+    sessionLines(pool, 3).forEach(l => body.append(speakCard(l.text, { key: l.key })));
     body.append(el("div", { class: "ctrl" }, nextBtn()));
   }
   else if (step.id === "listen") {
-    const src = pool.length ? pool : (focusModule().items || []);
-    const qs = pickN(src, Math.min(4, src.length)).map((it, n) => n % 2 ? qHear(it, src.length >= 4 ? src : C.modules.flatMap(m => m.items || [])) : qDict(it));
+    const qs = sessionLines(pool, 4).map(l => ({ type: "dict", say: l.text, prompt: "Type exactly what you hear.", why: l.text, key: l.ikey }));
     runQs(body, qs, { xpEach: 4, onAnswer: gradeQ, onDone: (sc, pct, st) => st.append(el("div", { class: "ctrl center" }, nextBtn())) });
   }
   else if (step.id === "role") {
@@ -370,9 +384,9 @@ function viewCourse() {
       const mods = C.modules.filter(m => (m.group || "all") === g.id); if (!mods.length) return null;
       return el("section", null, el("div", { class: "ghead" }, el("h2", null, g.title), g.blurb ? el("p", { class: "muted" }, g.blurb) : null),
         el("div", { class: "mgrid" }, mods.map(m => {
-          const n = (m.items || []).length, l = learnedIn(m);
-          return el("a", { class: "card mod c-" + (m.color || "sea"), href: "#m/" + m.id + "/" + (m.kind === "people" ? "phrases" : "learn") },
-            el("div", { class: "mtop" }, el("span", { class: "sign" }, m.code || m.title.slice(0, 3).toUpperCase()), el("span", { class: "muted" }, l + "/" + n)),
+          const n = (m.items || []).length, l = learnedIn(m), rd = m.kind === "read" && (P.mods[C.id + ":" + m.id] || {}).read;
+          return el("a", { class: "card mod c-" + (m.color || "sea"), href: "#m/" + m.id + "/" + (m.kind === "people" ? "phrases" : m.kind === "read" ? "read" : "learn") },
+            el("div", { class: "mtop" }, el("span", { class: "sign" }, m.code || m.title.slice(0, 3).toUpperCase()), el("span", { class: "muted" }, m.kind === "read" ? (rd ? "✓ read" : "to read") + (n ? " · " + l + "/" + n : "") : l + "/" + n)),
             el("h3", null, m.title), el("p", null, m.blurb), bar(l / Math.max(1, n) * 100));
         })));
     }));
@@ -390,6 +404,25 @@ function openSwitcher() {
 }
 
 /* ---------------- views: MODULE ---------------- */
+const modQ = q => { const order = shuffle(q.opts.map((_, k) => k)); return { prompt: q.q, opts: order.map(k => q.opts[k]), a: order.indexOf(q.a), why: q.why }; };
+function flagsEl(fl) { return (fl || []).map(f => el("span", { class: "flag f-" + String(f).replace(/\d+$/, "") }, f)); }
+function renderBlocks(blocks) {
+  return el("div", { class: "rd" }, blocks.map(b => {
+    if (b.h) return el("h3", null, b.h);
+    if (b.p) return el("div", { class: "rp" }, el("p", null, b.p), playBtn(b.p));
+    if (b.list) return el("ul", { class: "rl" }, b.list.map(x => el("li", null, x)));
+    if (b.src) return el("p", { class: "src" }, b.src);
+    if (b.nums) return el("div", { class: "nums" }, b.nums.map(([v, l]) => el("div", { class: "num" }, el("b", null, v), el("span", null, l))));
+    if (b.route) return el("div", null, el("ol", { class: "route" }, b.route.map(([lab, fl], i) => el("li", null, el("span", { class: "rdot" }, i + 1), el("span", { class: "rlab" }, lab), el("span", { class: "rfl" }, flagsEl(fl))))),
+      el("p", { class: "legend" }, flagsEl(["HP"]), " hold point ", flagsEl(["WP"]), " witness point ", flagsEl(["MS"]), " milestone ", flagsEl(["R"]), " record"));
+    if (b.table) { const t = b.table, flagCol = t.flags;
+      return el("div", { class: "tscroll" }, el("table", { class: "rt" }, el("thead", null, el("tr", null, t.cols.map(c => el("th", null, c)))),
+        el("tbody", null, t.rows.map(r => el("tr", null, r.map((c, j) => el("td", { class: j === t.v ? "v" : j === t.ref ? "ref" : "", "data-l": t.cols[j] }, j === flagCol ? flagsEl([c]) : c)))))));
+    }
+    if (b.box) return el("div", { class: "box " + b.box }, b.title ? el("h4", null, b.title) : null, b.p ? el("div", { class: "rp" }, el("p", null, b.p), playBtn(b.p)) : null, b.list ? el("ul", { class: "rl" }, b.list.map(x => el("li", null, x))) : null);
+    return null;
+  }));
+}
 function itemCard(it, m, { noAdd } = {}) {
   const k = keyOf(it), inRev = isLearned(k);
   const add = noAdd ? null : el("button", { class: "btn small" + (inRev ? " on" : ""), type: "button", onclick: e => { if (isLearned(k)) return; srsLearn(k); addXP(2); e.currentTarget.classList.add("on"); e.currentTarget.textContent = "In review ✓"; } }, inRev ? "In review ✓" : "+ Review");
@@ -397,14 +430,16 @@ function itemCard(it, m, { noAdd } = {}) {
     el("div", { class: "ihead" }, el("h3", null, it.t), lvlTag(it), playBtn(it.t)),
     el("p", { class: "imean" }, it.m), esLine(it.es),
     it.note ? el("p", { class: "inote" }, it.note) : null,
-    el("div", { class: "iex" }, el("p", null, marked(it.ex)), playPair(it.ex)),
+    it.ex ? el("div", { class: "iex" }, el("p", null, marked(it.ex)), playPair(it.ex)) : null,
     add ? el("div", { class: "ctrl" }, add) : null);
 }
 function viewModule(mid, tab) {
   const m = modById(mid); if (!m) { location.hash = "#course"; return; }
   S.last = mid; saveSettings();
   document.title = m.title + " · English Lab";
-  const tabs = m.kind === "people" ? [["phrases", "Phrases"], ["role", "Role-play"], ["quiz", "Quiz"], ["listen", "Listen"], ["cards", "Cards"]] : [["learn", "Learn"], ["cards", "Cards"], ["quiz", "Quiz"], ["listen", "Listen"], ["speak", "Speak"]];
+  const tabs = m.kind === "people" ? [["phrases", "Phrases"], ["role", "Role-play"], ["quiz", "Quiz"], ["listen", "Listen"], ["cards", "Cards"]]
+    : m.kind === "read" ? [["read", "Read"], ["cards", "Cards"], ["quiz", "Quiz"], ["speak", "Speak"], ["listen", "Listen"]]
+    : [["learn", "Learn"], ["cards", "Cards"], ["quiz", "Quiz"], ["listen", "Listen"], ["speak", "Speak"]];
   if (!tabs.some(t => t[0] === tab)) tab = tabs[0][0];
   const body = el("div", { class: "panel" });
   app.replaceChildren(
@@ -414,7 +449,13 @@ function viewModule(mid, tab) {
     body);
   const items = m.items || [];
   const mk = C.id + ":" + m.id;
-  if (tab === "learn" || tab === "phrases") {
+  if (tab === "read") {
+    body.append(renderBlocks(m.blocks || []));
+    if (m.links && m.links.length) body.append(el("h3", { class: "sec" }, "Go deeper"), el("div", { class: "links" }, m.links.map(l => el("a", { href: l.u, target: "_blank", rel: "noopener" }, el("span", { class: "tag" }, l.k || "read"), el("span", null, l.title), el("span", { class: "muted" }, "↗")))));
+    const isRead = !!(P.mods[mk] || {}).read;
+    body.append(el("div", { class: "ctrl" }, el("button", { class: "btn primary", type: "button", disabled: isRead, onclick: e => { P.mods[mk] = Object.assign(P.mods[mk] || {}, { read: 1 }); items.forEach(it => srsLearn(keyOf(it))); addXP(15); e.currentTarget.disabled = true; e.currentTarget.textContent = "✓ Read, cards added to review"; } }, isRead ? "✓ Read, cards added to review" : "I've read it: add its cards to my review (+15 XP)"),
+      el("a", { class: "btn", href: "#m/" + mid + "/quiz" }, "Quiz →")));
+  } else if (tab === "learn" || tab === "phrases") {
     let filt = "all";
     const filters = m.kind === "people" ? [["all", "All"], ["pro", "Pro"], ["site", "Site talk"]] : items.some(i => i.lvl) ? [["all", "All"], ["use", "Use it"], ["mates", "With mates"], ["understand", "Just understand"]] : null;
     const list = el("div", { class: "items" });
@@ -429,14 +470,20 @@ function viewModule(mid, tab) {
     if (!learned.length) items.forEach(it => srsLearn(keyOf(it)));
     runCards(body, keys, { intro: learned.length ? "Your cards from this module." : "All cards from this module (added to your review)." });
   } else if (tab === "quiz") {
-    const qs = pickN(items, Math.min(10, items.length)).map((it, n) => builders[n % builders.length](it, items));
+    const own = shuffle(m.quiz || []).map(modQ);
+    const gen = items.length >= 4 ? pickN(items, Math.max(0, Math.min(10, items.length) - Math.min(own.length, 6))).map((it, n) => builders[n % builders.length](it, items)) : [];
+    const qs = shuffle(own.slice(0, 6).concat(gen)).slice(0, 10);
     runQs(body, qs, { intro: "Ten questions. Wrong answers come back sooner in your review.", onAnswer: gradeQ, onDone: (s, pct) => { P.mods[mk] = Object.assign(P.mods[mk] || {}, { quiz: Math.max((P.mods[mk] || {}).quiz || 0, pct) }); save(); } });
+  } else if (tab === "listen" && m.kind === "read") {
+    const qs = pickN(m.speak || [], 6).map(ln => ({ type: "dict", say: ln, prompt: "Type exactly what you hear.", why: ln }));
+    runQs(body, qs, { xpEach: 4, intro: "Dictation of the key lines from this chapter. Missed words go to your tricky words." });
   } else if (tab === "listen") {
-    const qs = pickN(items, Math.min(8, items.length)).map((it, n) => n % 3 === 2 ? qHear(it, items) : qDict(it));
+    const qs = pickN(items, Math.min(8, items.length)).map((it, n) => n % 3 === 2 ? qHear(it, items) : qDict(it) || qHear(it, items));
     runQs(body, qs, { xpEach: 4, intro: "Dictation and listening. Missed words go to your tricky words list.", onAnswer: gradeQ, onDone: (s, pct) => { P.mods[mk] = Object.assign(P.mods[mk] || {}, { listen: Math.max((P.mods[mk] || {}).listen || 0, pct) }); save(); } });
   } else if (tab === "speak") {
-    body.append(el("p", { class: "muted" }, "Shadow each example. Listen, then say it with the same rhythm and stress."));
-    items.forEach(it => body.append(speakCard(it.ex, { key: keyOf(it) })));
+    body.append(el("p", { class: "muted" }, m.kind === "read" ? "Say these lines as if you were defending the method to a client or the crew. Listen first, then match the rhythm." : "Shadow each example. Listen, then say it with the same rhythm and stress."));
+    if (m.kind === "read") (m.speak || []).forEach((ln, i) => body.append(speakCard(ln, { key: C.id + ":" + m.id + ":sp" + i })));
+    else items.forEach(it => body.append(speakCard(it.ex, { key: keyOf(it) })));
   } else if (tab === "role") {
     body.append(el("p", { class: "muted" }, "Read or listen to the situation, answer out loud, then compare with the Pro and Site talk versions."));
     (m.scenarios || []).forEach(sc => body.append(roleCard(sc, m)));
@@ -595,6 +642,7 @@ async function boot() {
   try {
     COURSES = (await loadJSON("courses/index.json")).courses;
     await Promise.all([loadCourse(S.course), loadJSON("courses/lab.json").then(j => LAB = j), loadManifest()]);
+    loadAllCourses();
   } catch (e) { app.replaceChildren(el("div", { class: "card warn" }, "Couldn't load the course files: " + e.message)); console.error(e); return; }
   $("#cbtn").addEventListener("click", openSwitcher);
   addEventListener("hashchange", route);

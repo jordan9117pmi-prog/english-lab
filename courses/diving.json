@@ -1,0 +1,377 @@
+{
+ "id": "diving",
+ "title": "Diving works",
+ "short": "Diving",
+ "subtitle": "Talking to the dive team: planning, inspection, underwater cutting and fixing, and the safety words that stop the job.",
+ "groups": [
+  {
+   "id": "vocab",
+   "title": "Vocabulary",
+   "blurb": "The words of the structure."
+  },
+  {
+   "id": "method",
+   "title": "How it's built",
+   "blurb": "The sequence, in plain English, with the lines to say."
+  },
+  {
+   "id": "people",
+   "title": "Talking to people",
+   "blurb": "Pro and Site talk versions."
+  }
+ ],
+ "modules": [
+  {
+   "id": "dive",
+   "group": "vocab",
+   "kind": "vocab",
+   "code": "DIV",
+   "color": "sea",
+   "title": "Diving words",
+   "blurb": "Dive plans, supervisors, standby divers, comms and bottom time.",
+   "intro": "Dive plans, supervisors, standby divers, comms and bottom time.",
+   "tip": "Commercial diving in Australia follows AS/NZS 2299.1. The dive supervisor runs the dive; you plan around them.",
+   "items": [
+    {
+     "id": "dive01",
+     "t": "dive supervisor",
+     "m": "Person in charge of the dive operation.",
+     "es": "supervisor de buceo",
+     "ex": "The [dive supervisor] has the final say on the dive."
+    },
+    {
+     "id": "dive02",
+     "t": "dive plan",
+     "m": "Written plan for the dive: task, depth, time, hazards, emergency.",
+     "es": "plan de buceo",
+     "ex": "We'll review the [dive plan] at the prestart."
+    },
+    {
+     "id": "dive03",
+     "t": "standby diver",
+     "m": "Diver dressed and ready to help the working diver.",
+     "es": "buzo de reserva",
+     "ex": "The [standby diver] stays on the surface, ready."
+    },
+    {
+     "id": "dive04",
+     "t": "surface supplied",
+     "m": "Diving with air supplied from the surface through a hose.",
+     "es": "buceo con suministro desde superficie",
+     "ex": "It's a [surface supplied] dive, not scuba."
+    },
+    {
+     "id": "dive05",
+     "t": "umbilical",
+     "m": "Bundle of air hose, comms and depth line to the diver.",
+     "es": "umbilical",
+     "ex": "Keep the [umbilical] clear of the propeller."
+    },
+    {
+     "id": "dive06",
+     "t": "comms",
+     "m": "Voice communication with the diver.",
+     "es": "comunicaciones",
+     "ex": "We have [comms] with the diver the whole time."
+    },
+    {
+     "id": "dive07",
+     "t": "bottom time",
+     "m": "Time the diver spends at depth.",
+     "es": "tiempo de fondo",
+     "ex": "[Bottom time] is limited at that depth."
+    },
+    {
+     "id": "dive08",
+     "t": "decompression",
+     "m": "Controlled ascent or stops to release dissolved gas.",
+     "es": "descompresión",
+     "ex": "Plan the dive to avoid [decompression]."
+    },
+    {
+     "id": "dive09",
+     "t": "dive flag",
+     "m": "Flag that shows divers are in the water.",
+     "es": "bandera de buceo",
+     "ex": "Fly the [dive flag] before anyone goes in."
+    },
+    {
+     "id": "dive10",
+     "t": "isolation of plant",
+     "m": "Stopping and locking plant that could harm the diver.",
+     "es": "aislamiento de equipos",
+     "ex": "No diving until the [isolation of plant] is done."
+    },
+    {
+     "id": "dive11",
+     "t": "visibility",
+     "m": "How far the diver can see.",
+     "es": "visibilidad",
+     "ex": "[Visibility] is under a metre after the rain."
+    },
+    {
+     "id": "dive12",
+     "t": "current",
+     "m": "Movement of the water.",
+     "es": "corriente",
+     "ex": "We dive at slack water, the [current] is too strong otherwise."
+    },
+    {
+     "id": "dive13",
+     "t": "marine growth",
+     "m": "Organisms growing on underwater surfaces.",
+     "es": "crecimiento marino / incrustaciones",
+     "ex": "Clean the [marine growth] before the inspection."
+    },
+    {
+     "id": "dive14",
+     "t": "inspection",
+     "m": "Underwater check of a structure, often with video.",
+     "es": "inspección",
+     "ex": "The [inspection] covers every pile to the seabed."
+    },
+    {
+     "id": "dive15",
+     "t": "CCTV",
+     "m": "Video camera on the diver, recorded at the surface.",
+     "es": "cámara de video",
+     "ex": "Record the inspection on [CCTV]."
+    },
+    {
+     "id": "dive16",
+     "t": "thickness gauging",
+     "m": "Measuring remaining steel thickness by ultrasonics.",
+     "es": "medición de espesores",
+     "ex": "Do [thickness gauging] at three levels on each pile."
+    },
+    {
+     "id": "dive17",
+     "t": "anode",
+     "m": "Sacrificial metal block that protects steel from corrosion.",
+     "es": "ánodo",
+     "ex": "Check how much of the [anode] is left."
+    },
+    {
+     "id": "dive18",
+     "t": "CP readings",
+     "m": "Cathodic protection potential measurements.",
+     "es": "lecturas de protección catódica",
+     "ex": "Take [CP readings] on every pile."
+    },
+    {
+     "id": "dive19",
+     "t": "underwater cutting",
+     "m": "Cutting steel or concrete under water.",
+     "es": "corte submarino",
+     "ex": "[Underwater cutting] needs its own permit."
+    },
+    {
+     "id": "dive20",
+     "t": "wet welding",
+     "m": "Welding done directly in the water.",
+     "es": "soldadura húmeda",
+     "ex": "[Wet welding] is only for approved repairs."
+    },
+    {
+     "id": "dive21",
+     "t": "lift bag",
+     "m": "Air-filled bag used to lift objects under water.",
+     "es": "globo de izaje",
+     "ex": "Use a [lift bag] for the old plate."
+    },
+    {
+     "id": "dive22",
+     "t": "dive log",
+     "m": "Record of each dive.",
+     "es": "registro de buceo",
+     "ex": "Send me a copy of the [dive log]."
+    }
+   ]
+  },
+  {
+   "id": "dplan",
+   "group": "method",
+   "kind": "read",
+   "code": "SEQ",
+   "color": "navy",
+   "title": "Planning a dive task",
+   "blurb": "How a dive task is planned and run alongside marine plant.",
+   "intro": "How a dive task is planned and run alongside marine plant.",
+   "blocks": [
+    {
+     "p": "Diving is high-risk work. The dive contractor runs the dive under AS/NZS 2299.1, and your job is to give them a clear task, a safe work area and the time to do it."
+    },
+    {
+     "route": [
+      [
+       "Define the task and the deliverable",
+       [
+        "MS"
+       ]
+      ],
+      [
+       "Dive plan and risk assessment",
+       [
+        "HP"
+       ]
+      ],
+      [
+       "Isolate plant near the diver",
+       [
+        "HP"
+       ]
+      ],
+      [
+       "Prestart with dive team and crew",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Dive flag up, comms check",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Dive and record",
+       [
+        "R"
+       ]
+      ],
+      [
+       "Debrief and dive log",
+       [
+        "R"
+       ]
+      ]
+     ]
+    },
+    {
+     "h": "Key points"
+    },
+    {
+     "list": [
+      "Give the divers the task in writing: what, where, which piles, what to record and in which format.",
+      "Isolate any plant that could harm the diver, such as propellers, pumps, intakes and the crane over the dive area.",
+      "Plan around slack water and visibility.",
+      "The dive supervisor can stop the dive at any time, and that call is final.",
+      "Get the video and the dive log for the records."
+     ]
+    },
+    {
+     "box": "key",
+     "title": "Say it on site",
+     "p": "No diver goes in until the plant is isolated and the flag is up. If the dive supervisor stops the dive, we stop."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Who has the final say on the dive?",
+     "opts": [
+      "The PM",
+      "The dive supervisor",
+      "The crane operator"
+     ],
+     "a": 1,
+     "why": "Their call is final."
+    },
+    {
+     "q": "What must happen before the diver enters?",
+     "opts": [
+      "Coffee",
+      "Plant isolated, flag up, comms checked",
+      "Nothing"
+     ],
+     "a": 1,
+     "why": "Isolation and comms first."
+    }
+   ],
+   "items": [
+    {
+     "id": "dplan01",
+     "t": "Standard for occupational diving",
+     "m": "AS/NZS 2299.1"
+    },
+    {
+     "id": "dplan02",
+     "t": "Best time to dive in current",
+     "m": "Slack water"
+    }
+   ],
+   "speak": [
+    "No diver goes in until the plant is isolated and the flag is up.",
+    "If the dive supervisor stops the dive, we stop.",
+    "Please record every pile on video and send the dive log."
+   ],
+   "links": []
+  },
+  {
+   "id": "dpeople",
+   "group": "people",
+   "kind": "people",
+   "code": "DVP",
+   "color": "reef",
+   "title": "With the dive team",
+   "blurb": "Briefing the dive supervisor and reading their results.",
+   "intro": "Briefing the dive supervisor and reading their results.",
+   "tip": "Be specific about what you need recorded, and never pressure the divers on time or conditions.",
+   "items": [
+    {
+     "id": "dpeople01",
+     "reg": "pro",
+     "t": "Can you record",
+     "m": "Asking for a recording.",
+     "es": "¿Pueden grabar…?",
+     "ex": "[Can you record] each pile from the cut-off to the seabed?"
+    },
+    {
+     "id": "dpeople02",
+     "reg": "pro",
+     "t": "What are the conditions like",
+     "m": "Asking about the water.",
+     "es": "¿Cómo están las condiciones?",
+     "ex": "[What are the conditions like] down there?"
+    },
+    {
+     "id": "dpeople03",
+     "reg": "pro",
+     "t": "Your call",
+     "m": "Respecting the supervisor's decision.",
+     "es": "Tú decides",
+     "ex": "If the current's too strong, it's [your call]."
+    },
+    {
+     "id": "dpeople04",
+     "reg": "site",
+     "t": "Diver's in",
+     "m": "The diver is in the water.",
+     "es": "El buzo está en el agua",
+     "ex": "[Diver's in], nobody touches the crane."
+    },
+    {
+     "id": "dpeople05",
+     "reg": "site",
+     "t": "Diver's out",
+     "m": "The diver is out of the water.",
+     "es": "El buzo salió",
+     "ex": "[Diver's out], you can start the pump."
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "dpeople-s1",
+     "s": "Brief the dive supervisor on an inspection of six piles.",
+     "pro": "We need an inspection of piles one to six, from cut-off level down to the seabed. Please clean the marine growth at three levels on each pile and take thickness readings there, and record everything on video. The barge pumps and the crane over the area will be isolated before you go in. If conditions aren't right, it's your call.",
+     "site": "Piles one to six, cut-off to seabed. Clean three bands on each and take thickness readings, video the lot. Pumps and the crane will be isolated before you go in. If it's not safe, your call.",
+     "keys": [
+      "We need an inspection of",
+      "record everything on video",
+      "will be isolated",
+      "it's your call"
+     ]
+    }
+   ]
+  }
+ ]
+}

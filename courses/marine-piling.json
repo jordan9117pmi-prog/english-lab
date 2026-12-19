@@ -1,0 +1,2349 @@
+{
+ "id": "marine-piling",
+ "title": "Marine Piling",
+ "short": "Marine Piling",
+ "subtitle": "The requirements, with the value and the clause they come from, the reasoning to defend a method, and the technology changing marine piling.",
+ "groups": [
+  {
+   "id": "req",
+   "title": "Part A · Requirements and why",
+   "blurb": "Every value comes with its document and clause."
+  },
+  {
+   "id": "tech",
+   "title": "Part B · Construction technology",
+   "blurb": "Installation methods, noise, positioning, cutting and protection."
+  }
+ ],
+ "modules": [
+  {
+   "id": "a1",
+   "group": "req",
+   "kind": "read",
+   "code": "A1",
+   "color": "sea",
+   "title": "The document stack",
+   "blurb": "Which number wins when the contract, the spec and the standard disagree.",
+   "intro": "Which number wins when the contract, the spec and the standard disagree.",
+   "blocks": [
+    {
+     "p": "Piling requirements on an Australian job come in layers. Knowing the order is the first thing that protects you, because the same item, say plan tolerance, can have a different value in each layer."
+    },
+    {
+     "table": {
+      "cols": [
+       "Layer",
+       "What it is",
+       "Example"
+      ],
+      "rows": [
+       [
+        "1 · Contract",
+        "General conditions plus amendments: who pays, notices, variations",
+        "AS 4000-2025 + special conditions"
+       ],
+       [
+        "2 · Project specification",
+        "The technical spec written for the job, with annexures",
+        "Port or client spec, often based on a state spec"
+       ],
+       [
+        "3 · State or national spec",
+        "Standard agency specifications the project spec calls up",
+        "Austroads ATS 5230 (driven), ATS 5240 (cast-in-place); TMR MRTS63, 65, 66"
+       ],
+       [
+        "4 · Australian Standard",
+        "The base requirements",
+        "AS 2159 piling; AS 4997 maritime structures; AS/NZS 1554.1 welding"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "The national specs say this explicitly. ATS 5230 requires piles to be installed and tested in accordance with AS 2159 as amended by the specification, unless the contract documents say otherwise. ATS 5240 does the same for cast-in-place piles."
+    },
+    {
+     "box": "key",
+     "title": "How to use it",
+     "p": "For every requirement, find the highest layer that states it. That one governs. If two layers at the same level disagree, for example the spec and the drawing notes, raise an RFI and plan to the stricter value until it is answered."
+    },
+    {
+     "src": "Source: Austroads ATS 5230 Ed. 1.0 (2025) cl. 1; ATS 5240 Ed. 1.0 (2025) cl. 1.3."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The spec says 50 mm, AS 2159 is called up, the drawings are silent. Which governs?",
+     "opts": [
+      "AS 2159",
+      "The project spec",
+      "The looser value"
+     ],
+     "a": 1,
+     "why": "The highest layer that states the requirement governs."
+    },
+    {
+     "q": "ATS 5230 says piles are installed to AS 2159…",
+     "opts": [
+      "…instead of the contract",
+      "…as amended by the specification",
+      "…only for land piles"
+     ],
+     "a": 1,
+     "why": "Unless the contract documents say otherwise."
+    },
+    {
+     "q": "The spec and the drawing notes disagree on a tolerance. First step?",
+     "opts": [
+      "Use the looser one",
+      "Raise an RFI and plan to the stricter one",
+      "Ignore the drawings"
+     ],
+     "a": 1,
+     "why": "Same-level conflicts are resolved in writing."
+    }
+   ],
+   "items": [
+    {
+     "id": "a101",
+     "t": "Order of the document stack",
+     "m": "Contract, project spec, state or national spec (ATS, MRTS), Australian Standard"
+    },
+    {
+     "id": "a102",
+     "t": "What does 'as amended by this Specification' mean?",
+     "m": "AS 2159 applies except where the spec changes it"
+    }
+   ],
+   "speak": [
+    "The highest document that states the requirement is the one that governs.",
+    "The spec and the drawing notes disagree, so we'll raise an RFI and work to the stricter value until it's answered."
+   ],
+   "links": [
+    {
+     "title": "Austroads ATS 5230 Installation of Driven Piles",
+     "u": "https://austroads.gov.au/__data/assets/word_doc/0034/857266/ATS-5230_Driven_Piles.docx",
+     "k": "read"
+    },
+    {
+     "title": "Austroads ATS 5240 Cast-in-Place Piles",
+     "u": "https://austroads.gov.au/__data/assets/pdf_file/0030/801498/ATS-5240_Cast_in_Place_Piles.pdf",
+     "k": "read"
+    },
+    {
+     "title": "TMR MRTS66 Driven Steel Piles",
+     "u": "https://www.tmr.qld.gov.au/-/media/busind/techstdpubs/Specifications-and-drawings/Specifications/2-Bridges-and-Structures/MRTS66.pdf?la=en",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "group": "req",
+   "kind": "read",
+   "code": "A2",
+   "color": "sea",
+   "title": "Tolerances",
+   "blurb": "Plan position, rake, bow and why the numbers exist.",
+   "intro": "Plan position, rake, bow and why the numbers exist.",
+   "blocks": [
+    {
+     "p": "A tolerance has three parts: the value, the direction, and the level it is measured at. These are the values you meet on Queensland and national jobs."
+    },
+    {
+     "h": "Installed pile"
+    },
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Plan position, driven steel pile",
+        "75 mm",
+        "TMR MRTS66 cl. 7.4"
+       ],
+       [
+        "Inclination, driven steel pile (from specified rake)",
+        "20 mm/m",
+        "TMR MRTS66 cl. 7.4"
+       ],
+       [
+        "Plan position, cast-in-place pile",
+        "75 mm",
+        "TMR MRTS63 cl. 9"
+       ],
+       [
+        "Level of pile top, cast-in-place",
+        "5 mm",
+        "TMR MRTS63 cl. 9"
+       ],
+       [
+        "Inclination, vertical cast-in-place pile",
+        "1%",
+        "ATS 5240 cl. 18.1"
+       ],
+       [
+        "Positional tolerances and cut-off levels, base standard",
+        "Read in your own copy",
+        "AS 2159-2009 cl. 7.2.1, 7.2.2"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "h": "The pile before it is driven"
+    },
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Bow of tubular steel pile",
+        "≤ lesser of 50 mm or 1% L",
+        "ATS 5230 cl. 7.8"
+       ],
+       [
+        "Bow of steel pile (TMR)",
+        "≤ 0.0007 L",
+        "TMR MRTS66"
+       ],
+       [
+        "Helmet clearance to pile head",
+        "≤ 15 mm uniform",
+        "ATS 5230"
+       ],
+       [
+        "Liner out-of-round (difference of diagonals)",
+        "< 20 mm",
+        "ATS 5240 cl. 7.4c"
+       ],
+       [
+        "Liner cross-section centre to liner axis",
+        "≤ 10 mm",
+        "ATS 5240 cl. 7.4d"
+       ],
+       [
+        "Liner inside diameter",
+        "≥ nominal pile diameter",
+        "ATS 5240 cl. 7.4b"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "box": "def",
+     "title": "Why these values exist",
+     "p": "The designer sizes caps and headstocks, and checks the pile for bending, assuming the pile is up to the tolerance away from its design point. The extra moment is P times e: a 1,500 kilonewton pile 75 millimetres off adds about 112 kilonewton metres. Beyond the tolerance nobody has checked it, which is why going out is a design problem, not paperwork."
+    },
+    {
+     "p": "Bow limits exist because a bent pile cannot be driven straight and carries its load off-axis from the start. The helmet clearance keeps the hammer blow centred on the pile."
+    },
+    {
+     "src": "Sources: TMR MRTS63, MRTS66; Austroads ATS 5230, ATS 5240."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Plan tolerance for a driven steel pile under MRTS66?",
+     "opts": [
+      "50 mm",
+      "75 mm",
+      "150 mm"
+     ],
+     "a": 1,
+     "why": "75 mm, with 20 mm/m from the specified rake."
+    },
+    {
+     "q": "Maximum bow of a tubular steel pile under ATS 5230?",
+     "opts": [
+      "Lesser of 50 mm or 1% L",
+      "0.5% L",
+      "100 mm"
+     ],
+     "a": 0,
+     "why": "ATS 5230 cl. 7.8."
+    },
+    {
+     "q": "A pile is out. Can you pull it back into position?",
+     "opts": [
+      "Yes, if it's under 100 mm",
+      "No: ATS 5230 forbids forcible realignment",
+      "Only steel piles"
+     ],
+     "a": 1,
+     "why": "Piles must not be forcibly realigned or sprung into tolerance."
+    }
+   ],
+   "items": [
+    {
+     "id": "a201",
+     "t": "Three parts of a tolerance",
+     "m": "Value, direction, and the level it is measured at"
+    },
+    {
+     "id": "a202",
+     "t": "MRTS63 pile top level tolerance",
+     "m": "5 mm"
+    },
+    {
+     "id": "a203",
+     "t": "ATS 5240 liner out-of-round",
+     "m": "Less than 20 mm difference of diagonals"
+    },
+    {
+     "id": "a204",
+     "t": "Extra moment from eccentricity",
+     "m": "M = P × e (1,500 kN × 0.075 m ≈ 112 kNm)"
+    }
+   ],
+   "speak": [
+    "We check inclination after pitching and after the first metre, because most drift is set in the first metres.",
+    "We don't pull piles into position. The spec says they must not be forcibly realigned.",
+    "We survey at cut-off level, because on a raked pile the plan position changes with level."
+   ],
+   "links": [
+    {
+     "title": "ATS 5240 cl. 7.4 and 18.1 (liner and inclination)",
+     "u": "https://austroads.gov.au/__data/assets/pdf_file/0030/801498/ATS-5240_Cast_in_Place_Piles.pdf",
+     "k": "read"
+    },
+    {
+     "title": "TMR MRTS63 Cast-in-Place Piles",
+     "u": "https://www.tmr.qld.gov.au/-/media/busind/techstdpubs/Specifications-and-drawings/Specifications/2-Bridges-and-Structures/MRTS63.pdf?la=en",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "group": "req",
+   "kind": "read",
+   "code": "A3",
+   "color": "sea",
+   "title": "Driving criteria",
+   "blurb": "Set, refusal, restrike and heave, with the reasons behind them.",
+   "intro": "Set, refusal, restrike and heave, with the reasons behind them.",
+   "blocks": [
+    {
+     "box": "def",
+     "title": "Definitions",
+     "p": "Set is the permanent penetration of the pile per hammer blow. Refusal is the set below which you stop, because further driving mostly damages the pile and the hammer. Restrike is driving again after a wait, to measure the capacity the ground has gained or lost. Heave is a driven pile being lifted by the soil displaced when its neighbours are driven."
+    },
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Nominal refusal (default, unless the designer specifies)",
+        "≤ 20 mm in 10 blows",
+        "ATS 5230 Definitions"
+       ],
+       [
+        "Nominal refusal (TMR)",
+        "25 mm in 10 blows (2.5 mm/blow)",
+        "MRTS66 cl. 7.12"
+       ],
+       [
+        "Driving at a set at or below nominal refusal",
+        "Prohibited",
+        "ATS 5230"
+       ],
+       [
+        "Blows before assessing after a stop (not a restrike)",
+        "≥ 15 at the set energy",
+        "ATS 5230"
+       ],
+       [
+        "Restrike wait",
+        "≥ 24 h",
+        "ATS 5230 cl. 10.23"
+       ],
+       [
+        "Restrike wait (TMR)",
+        "≥ 12 h",
+        "MRTS66"
+       ],
+       [
+        "Restrike blows",
+        "≥ 15, set over the last 10",
+        "ATS 5230; MRTS66"
+       ],
+       [
+        "Heave that triggers a restrike",
+        "> 5 mm",
+        "ATS 5230 cl. 10.31"
+       ],
+       [
+        "Installation stresses",
+        "Within AS 2159 limits",
+        "ATS 5230; AS 2159 cl. 7.3.3.1"
+       ],
+       [
+        "Driving within 2.5 m of new concrete piles",
+        "≥ 18 h and ≥ 10 MPa",
+        "ATS 5230 Table 10.15"
+       ],
+       [
+        "Driving 2.5 to 9 m from new concrete piles",
+        "≥ 12 h",
+        "ATS 5230 Table 10.15"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "box": "key",
+     "title": "Why restrike?",
+     "p": "In clays, capacity often grows after driving as pore pressures dissipate. In some dense sands and weak rocks it can drop. The end-of-drive set does not tell you which. The restrike does, and it can let you accept a shorter pile."
+    },
+    {
+     "box": "key",
+     "title": "Why stop at refusal?",
+     "p": "Below a couple of millimetres per blow almost all the hammer energy goes into compressing the pile and the hammer, not moving the toe. You gain little capacity and risk buckling the toe or splitting a concrete pile."
+    },
+    {
+     "box": "key",
+     "title": "Why monitor heave?",
+     "p": "A lifted pile has lost end bearing. Driving it back down is cheap. Finding out after the deck is poured is not."
+    },
+    {
+     "src": "Sources: Austroads ATS 5230; TMR MRTS66."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "ATS 5230 default nominal refusal?",
+     "opts": [
+      "≤ 20 mm in 10 blows",
+      "≤ 50 mm in 10 blows",
+      "≤ 5 mm per blow"
+     ],
+     "a": 0,
+     "why": "Unless the designer specifies otherwise."
+    },
+    {
+     "q": "Minimum wait before a restrike under ATS 5230?",
+     "opts": [
+      "2 h",
+      "12 h",
+      "24 h"
+     ],
+     "a": 2,
+     "why": "MRTS66 allows 12 h; ATS 5230 asks for 24 h."
+    },
+    {
+     "q": "Heave that triggers a restrike?",
+     "opts": [
+      "> 1 mm",
+      "> 5 mm",
+      "> 25 mm"
+     ],
+     "a": 1,
+     "why": "Restrike with at least 15 blows and pile monitoring."
+    },
+    {
+     "q": "Driving 2 m from a pile cast yesterday morning at 9 MPa. OK?",
+     "opts": [
+      "Yes",
+      "No: within 2.5 m it needs ≥ 18 h and ≥ 10 MPa",
+      "Only with a vibro"
+     ],
+     "a": 1,
+     "why": "ATS 5230 Table 10.15."
+    }
+   ],
+   "items": [
+    {
+     "id": "a301",
+     "t": "Set",
+     "m": "Permanent penetration per blow"
+    },
+    {
+     "id": "a302",
+     "t": "Set-up vs relaxation",
+     "m": "Capacity gain (clays) vs loss (some dense sands, weak rock) after driving"
+    },
+    {
+     "id": "a303",
+     "t": "Restrike blows",
+     "m": "At least 15, set measured over the last 10"
+    },
+    {
+     "id": "a304",
+     "t": "Why stop at refusal?",
+     "m": "Energy goes into compressing the pile and hammer, not moving the toe"
+    }
+   ],
+   "speak": [
+    "We'll restrike after twenty-four hours to see whether the ground has gained capacity.",
+    "We stop at refusal, because more blows only damage the pile and the hammer.",
+    "That pile heaved more than five mil, so it needs a restrike."
+   ],
+   "links": [
+    {
+     "title": "ATS 5230 (refusal, restrike, heave)",
+     "u": "https://austroads.gov.au/__data/assets/word_doc/0034/857266/ATS-5230_Driven_Piles.docx",
+     "k": "read"
+    },
+    {
+     "title": "GRL: from driving formulas to dynamic testing",
+     "u": "https://www.pile.com/about-dynamic-testing/",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "group": "req",
+   "kind": "read",
+   "code": "A4",
+   "color": "sea",
+   "title": "Testing and capacity",
+   "blurb": "Why testing pays for itself: φg, PDA and integrity testing.",
+   "intro": "Why testing pays for itself: φg, PDA and integrity testing.",
+   "blocks": [
+    {
+     "p": "AS 2159 does not give a pile a single safety factor. It reduces the ultimate geotechnical strength by a factor phi g that depends on the risk in the site, the information and the method, and on how much testing you do."
+    },
+    {
+     "box": "def",
+     "title": "The formula (AS 2159 cl. 4.3)",
+     "list": [
+      "φg = φgb + K (φtf − φgb), and φg ≥ φgb",
+      "φgb: basic factor from the average risk rating (ARR) of the site and design",
+      "φtf: intrinsic test factor: 0.90 static load test, 0.80 dynamic test on driven piles",
+      "K: testing benefit factor, grows with the share of piles tested. Static tests: K = 1.33p / (p + 3.3) ≤ 1"
+     ]
+    },
+    {
+     "table": {
+      "cols": [
+       "Average risk rating",
+       "Risk",
+       "φgb low redundancy",
+       "φgb high redundancy"
+      ],
+      "rows": [
+       [
+        "≤ 1.5",
+        "Very low",
+        "0.67",
+        "0.76"
+       ],
+       [
+        "1.5 to 2.0",
+        "Very low to low",
+        "0.61",
+        "0.70"
+       ],
+       [
+        "2.0 to 2.5",
+        "Low",
+        "0.56",
+        "0.64"
+       ],
+       [
+        "2.5 to 3.0",
+        "Low to moderate",
+        "0.52",
+        "0.60"
+       ],
+       [
+        "3.0 to 3.5",
+        "Moderate",
+        "0.48",
+        "0.56"
+       ],
+       [
+        "3.5 to 4.0",
+        "Moderate to high",
+        "0.45",
+        "0.53"
+       ],
+       [
+        "4.0 to 4.5",
+        "High",
+        "0.42",
+        "0.50"
+       ],
+       [
+        "> 4.5",
+        "Very high",
+        "0.40",
+        "0.47"
+       ]
+      ]
+     }
+    },
+    {
+     "box": "def",
+     "title": "Worked example: what testing buys",
+     "p": "A wharf pile needs a design geotechnical strength of 3,000 kilonewtons. Low redundancy and moderate risk give phi g b of 0.48, so the ultimate the pile must reach is 6,250 kilonewtons. If dynamic testing on enough piles lifts phi g to 0.60, the ultimate needed drops to 5,000 kilonewtons, twenty percent less. In a skin friction pile that is a shorter pile, repeated across every pile on the job."
+    },
+    {
+     "h": "Minimum testing in the national specs"
+    },
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "High-strain dynamic tests, driven piles",
+        "≥ 10% of each pile group",
+        "ATS 5230 cl. 11"
+       ],
+       [
+        "Always tested (driven)",
+        "Each test pile; first pile in each group; a second in the first group; any pile founding more than 2 m from the test pile; first pile after a change in equipment or method",
+        "ATS 5230 cl. 11.9"
+       ],
+       [
+        "Coverage",
+        "One full-length test per group; others at least the last 1.0 m of driving",
+        "ATS 5230 cl. 11"
+       ],
+       [
+        "Reporting",
+        "Raw data 24 h; report 5 working days",
+        "ATS 5230 cl. 11"
+       ],
+       [
+        "High-strain dynamic tests, cast-in-place",
+        "≥ 15% of piles",
+        "ATS 5240 cl. 17.8 to 17.9"
+       ],
+       [
+        "Integrity testing if not specified",
+        "First 6 piles, then ≥ 1 in 3",
+        "ATS 5240 cl. 17.13"
+       ],
+       [
+        "Earliest integrity test",
+        "≥ 25 MPa and ≥ 7 days",
+        "ATS 5240 cl. 17.16"
+       ],
+       [
+        "Static load testing",
+        "Only if the contract specifies it",
+        "ATS 5230 cl. 11"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "src": "Sources: AS 2159-2009 cl. 4.3 (as reproduced in Fundamentals of Foundation Engineering, CAUL OER); Austroads ATS 5230 and ATS 5240."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What does more load testing do to φg?",
+     "opts": [
+      "Lowers it",
+      "Raises it toward φtf",
+      "Nothing"
+     ],
+     "a": 1,
+     "why": "K grows with the share of piles tested."
+    },
+    {
+     "q": "Intrinsic test factor for dynamic testing of driven piles?",
+     "opts": [
+      "0.75",
+      "0.80",
+      "0.90"
+     ],
+     "a": 1,
+     "why": "0.90 is static load testing."
+    },
+    {
+     "q": "Minimum high-strain dynamic testing for driven piles (ATS 5230)?",
+     "opts": [
+      "5% overall",
+      "10% of each pile group",
+      "25% of piles"
+     ],
+     "a": 1,
+     "why": "Plus the listed piles that are always tested."
+    },
+    {
+     "q": "Earliest integrity test on a cast-in-place pile (ATS 5240)?",
+     "opts": [
+      "24 h",
+      "≥ 25 MPa and ≥ 7 days",
+      "28 days"
+     ],
+     "a": 1,
+     "why": "ATS 5240 cl. 17.16."
+    }
+   ],
+   "items": [
+    {
+     "id": "a401",
+     "t": "φg formula",
+     "m": "φg = φgb + K(φtf − φgb), never below φgb"
+    },
+    {
+     "id": "a402",
+     "t": "φgb range",
+     "m": "0.40 (very high risk, low redundancy) to 0.76 (very low risk, high redundancy)"
+    },
+    {
+     "id": "a403",
+     "t": "3,000 kN design with φg 0.48 vs 0.60",
+     "m": "Ultimate needed 6,250 kN vs 5,000 kN: 20% less"
+    },
+    {
+     "id": "a404",
+     "t": "Integrity testing if not specified (ATS 5240)",
+     "m": "First 6 piles, then at least 1 in 3"
+    }
+   ],
+   "speak": [
+    "The dynamic test isn't a cost line. It's what lets the designer use a higher capacity factor.",
+    "Cut the testing and the piles get longer.",
+    "We test the first pile after any change of hammer, because the set criterion was calibrated on the old one."
+   ],
+   "links": [
+    {
+     "title": "AS 2159 φg explained (Fundamentals of Foundation Engineering, CAUL)",
+     "u": "https://oercollective.caul.edu.au/fundamentals-of-foundation-engineering/?p=1639",
+     "k": "read"
+    },
+    {
+     "title": "Pile Dynamics: PDA how-to videos",
+     "u": "https://www.pile.com/resources/product-how-to-videos/",
+     "k": "video"
+    },
+    {
+     "title": "AP5 Jetty, Port Hedland: design to construction via testing",
+     "u": "https://store.astm.org/stp161120170179.html",
+     "k": "case"
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "group": "req",
+   "kind": "read",
+   "code": "A5",
+   "color": "sea",
+   "title": "Splices and welding",
+   "blurb": "Full penetration butt welds, SP category and where splices can go.",
+   "intro": "Full penetration butt welds, SP category and where splices can go.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Steel field splice",
+        "Full-penetration butt weld, category SP",
+        "ATS 5230 (to ATS 5410, AS/NZS 1554.1)"
+       ],
+       [
+        "Splice capacity",
+        "Full axial and bending capacity unless the designer approves less",
+        "ATS 5230"
+       ],
+       [
+        "Splice depth",
+        "≥ 5 m below lowest ground level after driving",
+        "ATS 5230"
+       ],
+       [
+        "Number of splices (TMR)",
+        "≤ 2 in any 6 m",
+        "MRTS66 cl. 9"
+       ],
+       [
+        "Mechanical splices",
+        "Keep out of highly corrosive zones unless specially protected",
+        "ATS 5230"
+       ],
+       [
+        "Welder qualification (TMR)",
+        "AS/NZS 1554.1 cl. 4.12.2.3; ISO 9606.1 not accepted",
+        "MRTS78"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "box": "def",
+     "title": "GP vs SP in one paragraph",
+     "p": "AS/NZS 1554.1 has two weld categories. General purpose is for welds under lower stress, and its procedures can be prequalified. Structural purpose is for highly stressed welds, with tighter limits on imperfections. A pile splice carries the full driving stress wave on every blow, which is why the national spec puts it in SP. Fatigue loaded welds go to AS/NZS 1554.5."
+    },
+    {
+     "src": "Sources: Austroads ATS 5230; TMR MRTS66, MRTS78."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Weld category for a steel field splice under ATS 5230?",
+     "opts": [
+      "GP",
+      "SP",
+      "FP"
+     ],
+     "a": 1,
+     "why": "Full-penetration butt weld, category SP."
+    },
+    {
+     "q": "Minimum depth of a splice below ground after driving?",
+     "opts": [
+      "1 m",
+      "5 m",
+      "10 m"
+     ],
+     "a": 1,
+     "why": "At a level the geotechnical engineer approves."
+    },
+    {
+     "q": "Maximum splices in any 6 m under MRTS66?",
+     "opts": [
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "why": "Two."
+    }
+   ],
+   "items": [
+    {
+     "id": "a501",
+     "t": "GP vs SP",
+     "m": "GP general purpose, prequalified; SP highly stressed, tighter limits"
+    },
+    {
+     "id": "a502",
+     "t": "Fatigue welds",
+     "m": "AS/NZS 1554.5 (FP)"
+    },
+    {
+     "id": "a503",
+     "t": "Splice capacity",
+     "m": "Full axial and bending, unless the designer approves less"
+    }
+   ],
+   "speak": [
+    "We keep splices at least five metres below ground, where bending and corrosion are both lower.",
+    "We don't resume driving until the splice is inspected and the coating repair has cured."
+   ],
+   "links": [
+    {
+     "title": "ATS 5230 splices",
+     "u": "https://austroads.gov.au/__data/assets/word_doc/0034/857266/ATS-5230_Driven_Piles.docx",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "group": "req",
+   "kind": "read",
+   "code": "A6",
+   "color": "sea",
+   "title": "Cast-in-place piles",
+   "blurb": "Liners, tremie, placing rates and overpour.",
+   "intro": "Liners, tremie, placing rates and overpour.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Permanent liner material",
+        "Grade 250+ to AS/NZS 3678, full-pen butt welds, longitudinal joints staggered 90°",
+        "ATS 5240 cl. 7.5"
+       ],
+       [
+        "Spirally welded liners (AS 1579)",
+        "Only if Ø < 1.0 m",
+        "ATS 5240 cl. 7.6"
+       ],
+       [
+        "Liner toe ahead of excavation",
+        "≥ 2 pile diameters",
+        "ATS 5240 cl. 12.7"
+       ],
+       [
+        "Geotechnical engineer",
+        "On site for excavation and base inspection of each pile",
+        "ATS 5240 cl. 10.8"
+       ],
+       [
+        "Base inspection",
+        "Remote downhole camera for each pile unless waived",
+        "ATS 5240 cl. 13.6"
+       ],
+       [
+        "Tremie embedment",
+        "≥ 2 m at all times",
+        "ATS 5240 cl. 15.9; MRTS63"
+       ],
+       [
+        "Placement rate",
+        "≥ 10 m of pile per hour",
+        "ATS 5240 cl. 15.5"
+       ],
+       [
+        "Gap between trucks",
+        "≤ 15 min",
+        "ATS 5240 cl. 15.5"
+       ],
+       [
+        "First charge plug",
+        "Steel plate taped to the outlet; vermiculite not permitted",
+        "ATS 5240 cl. 15.8"
+       ],
+       [
+        "Concrete above cut-off",
+        "Until sound concrete ≥ 400 mm above cut-off",
+        "ATS 5240 cl. 15.13"
+       ],
+       [
+        "Water inflow defining a wet pile (TMR)",
+        "> 12 mm/min over 15 min",
+        "TMR MRTS63"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "box": "key",
+     "title": "Why 2 m tremie embedment?",
+     "p": "The tremie outlet must stay inside fresh concrete so the new concrete pushes the old up and out. If it comes out of the concrete, water and laitance get mixed in and you have a defect zone across the pile."
+    },
+    {
+     "box": "key",
+     "title": "Why a minimum placing rate?",
+     "p": "Concrete that sits starts to stiffen. The next load cannot displace it and you form a cold joint or a void."
+    },
+    {
+     "box": "key",
+     "title": "Why overpour?",
+     "p": "The top of the pour is where laitance and contaminated concrete collect. You cut it off down to sound concrete."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Minimum tremie embedment?",
+     "opts": [
+      "0.5 m",
+      "1 m",
+      "2 m"
+     ],
+     "a": 2,
+     "why": "At all times."
+    },
+    {
+     "q": "Minimum concreting rate (ATS 5240)?",
+     "opts": [
+      "5 m/h",
+      "10 m/h",
+      "20 m/h"
+     ],
+     "a": 1,
+     "why": "With no more than 15 min between trucks."
+    },
+    {
+     "q": "Allowed first-charge plug?",
+     "opts": [
+      "Vermiculite",
+      "Steel plate taped to the outlet",
+      "Nothing"
+     ],
+     "a": 1,
+     "why": "Vermiculite isn't permitted."
+    }
+   ],
+   "items": [
+    {
+     "id": "a601",
+     "t": "Overpour",
+     "m": "Until sound concrete is at least 400 mm above cut-off"
+    },
+    {
+     "id": "a602",
+     "t": "Liner toe",
+     "m": "At least 2 diameters ahead of excavation"
+    },
+    {
+     "id": "a603",
+     "t": "Spiral-welded liners",
+     "m": "Only if the diameter is under 1.0 m"
+    },
+    {
+     "id": "a604",
+     "t": "Wet pile (MRTS63)",
+     "m": "More than 12 mm/min inflow over 15 min"
+    }
+   ],
+   "speak": [
+    "Keep the tremie at least two metres into the concrete the whole pour.",
+    "We need the trucks no more than fifteen minutes apart, or we risk a cold joint.",
+    "We'll overpour and cut back to sound concrete."
+   ],
+   "links": [
+    {
+     "title": "ATS 5240 Cast-in-Place Piles",
+     "u": "https://austroads.gov.au/__data/assets/pdf_file/0030/801498/ATS-5240_Cast_in_Place_Piles.pdf",
+     "k": "read"
+    },
+    {
+     "title": "TMR MRTS63",
+     "u": "https://www.tmr.qld.gov.au/-/media/busind/techstdpubs/Specifications-and-drawings/Specifications/2-Bridges-and-Structures/MRTS63.pdf?la=en",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "group": "req",
+   "kind": "read",
+   "code": "A7",
+   "color": "sea",
+   "title": "Durability and corrosion",
+   "blurb": "Steel loss by zone, cathodic protection and concrete exposure classes.",
+   "intro": "Steel loss by zone, cathodic protection and concrete exposure classes.",
+   "blocks": [
+    {
+     "p": "The most useful public numbers for corrosion design come from Eurocode EN 1993-5, as published by ArcelorMittal. They give the loss of steel thickness, per exposed face, over the design life."
+    },
+    {
+     "table": {
+      "cols": [
+       "Zone",
+       "5 yr",
+       "25 yr",
+       "50 yr",
+       "75 yr",
+       "100 yr"
+      ],
+      "rows": [
+       [
+        "Sea water: permanent immersion and intertidal",
+        "0.25",
+        "0.90",
+        "1.75",
+        "2.60",
+        "3.50"
+       ],
+       [
+        "Sea water: splash and low water zone",
+        "0.55",
+        "1.90",
+        "3.75",
+        "5.60",
+        "7.50"
+       ]
+      ],
+      "v": 3
+     }
+    },
+    {
+     "box": "def",
+     "title": "What that means on a wharf",
+     "list": [
+      "The splash zone is the worst for bare steel. Cathodic protection needs the steel in sea water, so it protects the immersed part well and the splash zone poorly. That zone is protected by coatings, wraps or extra thickness.",
+      "Below the seabed, undisturbed soil has little oxygen; a typical design rate is about 0.015 mm per face per year.",
+      "AMLoCor steel is designed to cut corrosion in the low water and immersion zones, where bending moments in a sheet pile wall are usually highest."
+     ]
+    },
+    {
+     "h": "Concrete in the sea (AS 3600 exposure classes)"
+    },
+    {
+     "table": {
+      "cols": [
+       "Zone",
+       "Exposure class",
+       "Minimum f'c"
+      ],
+      "rows": [
+       [
+        "Tidal and splash",
+        "C2",
+        "50 MPa"
+       ],
+       [
+        "Spray",
+        "C1",
+        "50 MPa"
+       ],
+       [
+        "Permanently submerged",
+        "B2",
+        "40 MPa"
+       ]
+      ],
+      "v": 1
+     }
+    },
+    {
+     "src": "Sources: ArcelorMittal Sheet Piling durability pages (EN 1993-5 values); SCNZ CTG1006; AS 3600 (check your edition and the drawings for covers)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Steel loss at 50 years, splash and low-water zone?",
+     "opts": [
+      "1.75 mm",
+      "3.75 mm",
+      "7.50 mm"
+     ],
+     "a": 1,
+     "why": "Per face; immersion and intertidal is 1.75 mm."
+    },
+    {
+     "q": "Where does cathodic protection work least?",
+     "opts": [
+      "Immersed",
+      "Splash zone",
+      "Buried"
+     ],
+     "a": 1,
+     "why": "CP needs the steel in sea water."
+    },
+    {
+     "q": "Exposure class for concrete in the tidal and splash zone?",
+     "opts": [
+      "B2",
+      "C1",
+      "C2"
+     ],
+     "a": 2,
+     "why": "Minimum f'c 50 MPa."
+    }
+   ],
+   "items": [
+    {
+     "id": "a701",
+     "t": "100-year steel loss, splash zone",
+     "m": "7.50 mm per face"
+    },
+    {
+     "id": "a702",
+     "t": "Typical corrosion below the seabed",
+     "m": "About 0.015 mm per face per year"
+    },
+    {
+     "id": "a703",
+     "t": "AMLoCor",
+     "m": "ArcelorMittal steel for the low-water and immersion zones"
+    }
+   ],
+   "speak": [
+    "The splash zone loses more than twice as much steel as the immersed zone.",
+    "Cathodic protection doesn't reach the splash zone, so we rely on the wrap and the coating there."
+   ],
+   "links": [
+    {
+     "title": "ArcelorMittal: durability and corrosion rates",
+     "u": "https://sheetpiling.arcelormittal.com/node/83",
+     "k": "read"
+    },
+    {
+     "title": "SCNZ: corrosion of steel piles in soil",
+     "u": "https://www.scnz.org/wp-content/uploads/2020/12/CTG1006.pdf",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "group": "req",
+   "kind": "read",
+   "code": "A8",
+   "color": "navy",
+   "title": "Hold points and the ITP",
+   "blurb": "The ATS 5230 hold and witness point table, and why you log every notice.",
+   "intro": "The ATS 5230 hold and witness point table, and why you log every notice.",
+   "blocks": [
+    {
+     "p": "This is the hold and witness point table for driven piles in ATS 5230. Your project spec may differ, but it is a good model of what a national spec expects."
+    },
+    {
+     "table": {
+      "cols": [
+       "Point",
+       "Clause",
+       "What",
+       "Notice"
+      ],
+      "rows": [
+       [
+        "HP1",
+        "4.1",
+        "Start of piling (Quality Plan)",
+        "10 working days"
+       ],
+       [
+        "HP2",
+        "7.12",
+        "Start of fabricated steel pile installation",
+        "5 working days"
+       ],
+       [
+        "HP3",
+        "9.3",
+        "Piling rig set up (engineer's certification)",
+        "2 working days"
+       ],
+       [
+        "HP4",
+        "10.7",
+        "First pile of each group (set-out certification)",
+        "24 h"
+       ],
+       [
+        "HP5",
+        "10.27",
+        "Capacity not reached at equipment limit",
+        "Records before resuming"
+       ],
+       [
+        "HP6",
+        "10.36",
+        "Rectifying a damaged pile",
+        "24 h"
+       ],
+       [
+        "HP7",
+        "11.3",
+        "Restrike resistance below pre-restrike",
+        "Records before resuming"
+       ],
+       [
+        "HP8",
+        "12.10",
+        "Remedial action or stopping driving",
+        "Proposal or designer certificate"
+       ],
+       [
+        "HP9",
+        "14.3",
+        "Cast-in-place extension",
+        "24 h"
+       ],
+       [
+        "WP1",
+        "7.18",
+        "Delivery of piles to site",
+        "5 working days"
+       ],
+       [
+        "WP2",
+        "10.3",
+        "First pile of each group",
+        "24 h"
+       ],
+       [
+        "WP3",
+        "15.8",
+        "Reinforcement cage inspection",
+        "2 h"
+       ]
+      ],
+      "v": 3,
+      "flags": 0
+     }
+    },
+    {
+     "box": "money",
+     "title": "Commercial use",
+     "p": "Every notice period here is a programme activity. Build them into the schedule and keep a log of when each notice was sent and each point released. That log is the evidence for standby or an extension of time when the delay is the client's."
+    },
+    {
+     "src": "Source: Austroads ATS 5230, Annexure A (check clause numbers against your issued copy)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Notice for HP1 (start of piling) in ATS 5230?",
+     "opts": [
+      "24 h",
+      "5 working days",
+      "10 working days"
+     ],
+     "a": 2,
+     "why": "Quality Plan."
+    },
+    {
+     "q": "Notice before the first pile of each group (HP4)?",
+     "opts": [
+      "24 h",
+      "5 days",
+      "None"
+     ],
+     "a": 0,
+     "why": "Set-out certification."
+    },
+    {
+     "q": "Why keep a log of notices and releases?",
+     "opts": [
+      "Audit only",
+      "Evidence for standby and EOT",
+      "It's optional"
+     ],
+     "a": 1,
+     "why": "A delay caused by the client needs proof."
+    }
+   ],
+   "items": [
+    {
+     "id": "a801",
+     "t": "WP3 in ATS 5230",
+     "m": "Cage inspection, 2 h notice"
+    },
+    {
+     "id": "a802",
+     "t": "HP7 in ATS 5230",
+     "m": "Restrike resistance below pre-restrike"
+    },
+    {
+     "id": "a803",
+     "t": "HP5 in ATS 5230",
+     "m": "Capacity not reached at equipment limit"
+    }
+   ],
+   "speak": [
+    "Every notice period is a programme activity, so it goes in the schedule.",
+    "We log when each notice was sent and when each hold point was released."
+   ],
+   "links": [
+    {
+     "title": "ATS 5230 Annexure A (hold and witness points)",
+     "u": "https://austroads.gov.au/__data/assets/word_doc/0034/857266/ATS-5230_Driven_Piles.docx",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "a9",
+   "group": "req",
+   "kind": "read",
+   "code": "A9",
+   "color": "coral",
+   "title": "Defects and rejection",
+   "blurb": "Non-conforming piles, crack limits and latent conditions.",
+   "intro": "Non-conforming piles, crack limits and latent conditions.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Item",
+       "Value",
+       "Source"
+      ],
+      "rows": [
+       [
+        "Non-conforming pile",
+        "Damage materially detrimental to strength or durability, or installed outside tolerance",
+        "ATS 5230 cl. 10.36"
+       ],
+       [
+        "Permanent crack limit, concrete piles",
+        "Lesser of 0.3 mm or 0.01 × cover",
+        "ATS 5230 cl. 10.36, 7.3"
+       ],
+       [
+        "Minimum age before driving, accelerated-cured prestressed",
+        "7 days",
+        "ATS 5230 cl. 7.2"
+       ],
+       [
+        "Minimum age before driving, moist-cured",
+        "14 days",
+        "ATS 5230 cl. 7.2"
+       ],
+       [
+        "Cutting concrete pile heads",
+        "Notch about 30 mm deep first; no explosives",
+        "ATS 5230"
+       ],
+       [
+        "Preboring",
+        "Designer and Principal approval; gaps backfilled with CLSM from the base up",
+        "ATS 5230 cl. 10.18"
+       ]
+      ],
+      "v": 1,
+      "ref": 2
+     }
+    },
+    {
+     "box": "money",
+     "title": "Commercial",
+     "p": "Correcting defective or out-of-tolerance piles is almost always the contractor's cost. The exception to look for is a ground condition nobody could reasonably have foreseen from the tender information, like a buried obstruction or rock far shallower than the borelogs. Under AS 4000-2025 clause 25 that is a latent condition you must notify as soon as practicable after you become aware of it."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Permanent crack limit on a concrete pile?",
+     "opts": [
+      "0.5 mm",
+      "Lesser of 0.3 mm or 0.01 × cover",
+      "1 mm"
+     ],
+     "a": 1,
+     "why": "ATS 5230."
+    },
+    {
+     "q": "Minimum age before driving a moist-cured prestressed pile?",
+     "opts": [
+      "7 days",
+      "14 days",
+      "28 days"
+     ],
+     "a": 1,
+     "why": "7 days if accelerated-cured."
+    },
+    {
+     "q": "Rock 3 m shallower than the borelogs deflects your piles. What protects you?",
+     "opts": [
+      "Nothing",
+      "A prompt written latent conditions notice with evidence",
+      "Fixing it quietly"
+     ],
+     "a": 1,
+     "why": "AS 4000-2025 cl. 25: as soon as practicable."
+    }
+   ],
+   "items": [
+    {
+     "id": "a901",
+     "t": "Cutting concrete pile heads",
+     "m": "A notch of about 30 mm first; no explosives"
+    },
+    {
+     "id": "a902",
+     "t": "Preboring backfill",
+     "m": "CLSM from the base up"
+    }
+   ],
+   "speak": [
+    "Rock is much higher than the borelogs show, so we're giving notice of a latent condition.",
+    "Fixing an out of tolerance pile is normally at our cost, so we survey before the client does."
+   ],
+   "links": [
+    {
+     "title": "ATS 5230 defective piles",
+     "u": "https://austroads.gov.au/__data/assets/word_doc/0034/857266/ATS-5230_Driven_Piles.docx",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "group": "tech",
+   "kind": "read",
+   "code": "B1",
+   "color": "steel",
+   "title": "Installation methods",
+   "blurb": "Impact, vibro, press-in, bored and the vibro-then-impact combination.",
+   "intro": "Impact, vibro, press-in, bored and the vibro-then-impact combination.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Method",
+       "How it works",
+       "Strengths",
+       "Limits"
+      ],
+      "rows": [
+       [
+        "Impact (hydraulic hammer)",
+        "A ram strikes the pile; each blow sends a stress wave down it",
+        "Reaches high capacity; the set and dynamic testing verify every pile",
+        "Highest underwater noise; can damage piles if overdriven"
+       ],
+       [
+        "Vibratory",
+        "Rotating eccentric masses vibrate the pile and cut soil friction",
+        "Fast; much lower peak noise; can extract as well as drive",
+        "Doesn't verify capacity; struggles in stiff clays and rock"
+       ],
+       [
+        "Press-in (Silent Piler)",
+        "Hydraulically pushes the pile, using installed piles as reaction",
+        "Almost no noise or vibration; little temporary works",
+        "Mainly sheet and tube walls; slower in hard ground"
+       ],
+       [
+        "Bored and socketed",
+        "Excavate inside a liner, socket into rock, place cage and concrete",
+        "Founds reliably in rock; low noise",
+        "Slower; geotechnical certification of every pile"
+       ],
+       [
+        "Vibro then impact",
+        "Vibrate to near founding level, impact the last metres",
+        "Speed of vibro plus verification of impact",
+        "Two set-ups; impact noise controls still apply"
+       ]
+      ],
+      "v": -1,
+      "ref": -1
+     }
+    },
+    {
+     "p": "Giken has built more than four thousand Silent Pilers in fifty years, so press-in is a mature option, not an experiment."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which method verifies capacity on every pile through the set?",
+     "opts": [
+      "Vibratory",
+      "Impact",
+      "Press-in"
+     ],
+     "a": 1,
+     "why": "And it allows dynamic testing."
+    },
+    {
+     "q": "Where does a Silent Piler get its reaction force?",
+     "opts": [
+      "Its own weight",
+      "Piles already installed",
+      "A crane"
+     ],
+     "a": 1,
+     "why": "The press-in principle."
+    },
+    {
+     "q": "Why vibrate, then impact the last metres?",
+     "opts": [
+      "Cheaper hammer",
+      "Speed of the vibro plus the set and testing of impact",
+      "Less steel"
+     ],
+     "a": 1,
+     "why": "The capacity check needs a measured set."
+    }
+   ],
+   "items": [
+    {
+     "id": "b101",
+     "t": "Vibro limits",
+     "m": "No capacity verification; struggles in stiff clay and rock"
+    },
+    {
+     "id": "b102",
+     "t": "Silent Piler production",
+     "m": "More than 4,000 units in 50 years"
+    }
+   ],
+   "speak": [
+    "We vibrate first and finish with the impact hammer, because the spec needs a measured set.",
+    "Press-in avoids vibration damage to the old structure next door."
+   ],
+   "links": [
+    {
+     "title": "Giken: the press-in principle",
+     "u": "https://www.giken.com/en/press-in-method/press-in-principle/",
+     "k": "video"
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "group": "tech",
+   "kind": "read",
+   "code": "B2",
+   "color": "steel",
+   "title": "Hammer selection",
+   "blurb": "Wave equation analysis and the four vibro parameters.",
+   "intro": "Wave equation analysis and the four vibro parameters.",
+   "blocks": [
+    {
+     "p": "Hammer selection is the most important part of pile installation. The driving system is more than the hammer: the helmet aligns the hammer on the pile head, and a pile cushion is only needed on concrete piles."
+    },
+    {
+     "h": "Impact hammers: use the wave equation"
+    },
+    {
+     "p": "Wave equation analysis models the hammer, cushion, pile and soil, and predicts the blow count, driving stresses and capacity for a given hammer. Contractors use it to choose equipment at bid stage, designers to check driveability."
+    },
+    {
+     "box": "def",
+     "title": "What to ask for in the analysis",
+     "p": "Ask for the blow count at founding level, the maximum compression and tension stresses against the AS 2159 limits, and the energy setting to use. Bring it to the pre-start meeting: it is the technical basis for your hammer choice."
+    },
+    {
+     "h": "Vibratory hammers: the four parameters"
+    },
+    {
+     "list": [
+      "Eccentric moment: mass of the eccentrics times the distance from the shaft. It sets the amplitude.",
+      "Frequency: how fast the eccentrics turn. The line between resonant and low-frequency drivers is about 50 Hz.",
+      "Centrifugal force: the dynamic force, rising with moment and the square of speed.",
+      "Amplitude: total displacement per cycle, roughly moment divided by vibrating mass."
+     ]
+    },
+    {
+     "box": "key",
+     "title": "Variable-moment vibros",
+     "p": "A fixed-moment vibro passes through low frequencies at start-up and shut-down, which is where ground and nearby structures resonate. A variable-moment hammer starts at zero moment, gets up to speed, then applies the moment. That is the argument for one next to existing wharves or sensitive equipment."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What predicts blow count and driving stresses for a hammer?",
+     "opts": [
+      "Hiley formula",
+      "Wave equation analysis",
+      "Slump test"
+     ],
+     "a": 1,
+     "why": "Used at bid stage to choose equipment."
+    },
+    {
+     "q": "Which vibro parameter mainly sets amplitude?",
+     "opts": [
+      "Eccentric moment relative to vibrating mass",
+      "Hydraulic pressure",
+      "Clamp size"
+     ],
+     "a": 0,
+     "why": "Amplitude is roughly moment divided by vibrating mass."
+    },
+    {
+     "q": "Why a variable-moment vibro near an old wharf?",
+     "opts": [
+      "Faster",
+      "Avoids low-frequency resonance at start and stop",
+      "Cheaper fuel"
+     ],
+     "a": 1,
+     "why": "It starts at zero moment."
+    }
+   ],
+   "items": [
+    {
+     "id": "b201",
+     "t": "Pile cushion",
+     "m": "Only needed on concrete piles"
+    },
+    {
+     "id": "b202",
+     "t": "Resonant vs low-frequency vibros",
+     "m": "Dividing line around 50 Hz"
+    },
+    {
+     "id": "b203",
+     "t": "Four vibro parameters",
+     "m": "Eccentric moment, frequency, centrifugal force, amplitude"
+    }
+   ],
+   "speak": [
+    "The wave equation analysis is the technical basis for our hammer choice.",
+    "Next to the old wharf we'll use a variable moment vibro, so we don't shake it at start up."
+   ],
+   "links": [
+    {
+     "title": "Pile Buck: hammer and vibro buyers guide",
+     "u": "https://pilebuck.com/buyers-guide-pile-hammers/",
+     "k": "read"
+    },
+    {
+     "title": "Dieseko: choosing a vibratory hammer",
+     "u": "https://us.diesekogroup.com/how-to-choose-vibratory-hammer/",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "group": "tech",
+   "kind": "read",
+   "code": "B3",
+   "color": "reef",
+   "title": "Underwater noise and fauna",
+   "blurb": "Zones, soft start, shut-down and mitigation.",
+   "intro": "Zones, soft start, shut-down and mitigation.",
+   "blocks": [
+    {
+     "p": "Next to the Great Barrier Reef there are specific underwater noise guidelines. The most detailed operational procedure in Australia, widely used as a reference, is the South Australian underwater piling and dredging noise guideline."
+    },
+    {
+     "table": {
+      "cols": [
+       "Step",
+       "Requirement"
+      ],
+      "rows": [
+       [
+        "Zones",
+        "Shut-down zone sized to the temporary hearing threshold shift; observation zone = shut-down zone + at least 250 m"
+       ],
+       [
+        "Pre-start watch",
+        "≥ 30 min by a trained marine fauna observer, from a high point"
+       ],
+       [
+        "Soft start",
+        "Energy increased gradually over 10 min"
+       ],
+       [
+        "Soft start again",
+        "After breaks longer than 30 min"
+       ],
+       [
+        "Shut-down",
+        "Immediately if a marine mammal is in or about to enter the shut-down zone"
+       ],
+       [
+        "Restart",
+        "When the animal has left the zone, or 30 min after the last sighting"
+       ],
+       [
+        "Night or poor visibility",
+        "Only if no target mammals were sighted in the previous 24 h"
+       ]
+      ],
+      "v": 1,
+      "ref": -1
+     }
+    },
+    {
+     "nums": [
+      [
+       "160 dB",
+       "behavioural threshold, impact piling (rms)"
+      ],
+      [
+       "120 dB",
+       "behavioural threshold, vibratory piling (rms)"
+      ],
+      [
+       "3 to 20 dB",
+       "reported bubble curtain reduction"
+      ],
+      [
+       "10 dB",
+       "most a bubble curtain can be credited in modelling"
+      ]
+     ]
+    },
+    {
+     "box": "key",
+     "title": "Defend it",
+     "p": "The ten minute soft start is not lost production. It moves animals away before full energy, and it is what lets you keep piling instead of shutting down every time a dolphin turns up."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Pre-start observation before the soft start?",
+     "opts": [
+      "10 min",
+      "30 min",
+      "2 h"
+     ],
+     "a": 1,
+     "why": "By a trained marine fauna observer."
+    },
+    {
+     "q": "Soft start duration for impact piling?",
+     "opts": [
+      "2 min",
+      "10 min",
+      "1 h"
+     ],
+     "a": 1,
+     "why": "Repeat it after breaks over 30 min."
+    },
+    {
+     "q": "Observation zone size?",
+     "opts": [
+      "Equal to the shut-down zone",
+      "Shut-down zone + at least 250 m",
+      "1 km fixed"
+     ],
+     "a": 1,
+     "why": "The shut-down zone is sized to TTS."
+    },
+    {
+     "q": "Night piling is allowed if…",
+     "opts": [
+      "Always",
+      "No target mammals were sighted in the previous 24 h",
+      "The lights are on"
+     ],
+     "a": 1,
+     "why": "SA guideline."
+    }
+   ],
+   "items": [
+    {
+     "id": "b301",
+     "t": "Behavioural threshold, impact piling",
+     "m": "160 dB rms"
+    },
+    {
+     "id": "b302",
+     "t": "Behavioural threshold, vibratory",
+     "m": "120 dB rms"
+    },
+    {
+     "id": "b303",
+     "t": "Bubble curtain credit in modelling",
+     "m": "Max 10 dB; 5 dB default in shallow water"
+    },
+    {
+     "id": "b304",
+     "t": "Restart after a sighting",
+     "m": "Animal out of the zone, or 30 min since the last sighting"
+    }
+   ],
+   "speak": [
+    "The soft start moves the animals away before we go to full energy.",
+    "There's a dolphin in the shut-down zone, so we stop the hammer now.",
+    "We restart thirty minutes after the last sighting."
+   ],
+   "links": [
+    {
+     "title": "SA DIT Underwater Piling and Dredging Noise Guidelines",
+     "u": "https://dit.sa.gov.au/standards?a=955077",
+     "k": "read"
+    },
+    {
+     "title": "DOSITS: pile driving with and without a bubble curtain",
+     "u": "https://dosits.org/decision-makers/tutorials/sound-source/pile-driving",
+     "k": "video"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "group": "tech",
+   "kind": "read",
+   "code": "B4",
+   "color": "reef",
+   "title": "Low-noise technology",
+   "blurb": "BLUE Piling, Pulse, enclosures, bubble curtains and press-in.",
+   "intro": "BLUE Piling, Pulse, enclosures, bubble curtains and press-in.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Technology",
+       "What it does",
+       "Reported effect"
+      ],
+      "rows": [
+       [
+        "BLUE Piling",
+        "Drives the pile with the impact of a large water mass over a longer time",
+        "Up to 20 dB SEL less underwater noise"
+       ],
+       [
+        "Pulse",
+        "Lengthens the blow of a hydraulic hammer",
+        "With a noise mitigation system, meets strict German limits"
+       ],
+       [
+        "Double-walled noise mitigation tube",
+        "Steel tube around the pile with a bubble curtain inside",
+        "Shields noise at the pile"
+       ],
+       [
+        "Airborne noise enclosure",
+        "Enclosure for the hydraulic hammer",
+        "10 to 18 dB(A) less site noise"
+       ],
+       [
+        "Bubble curtain",
+        "Ring of air bubbles around the pile",
+        "3 to 20 dB reported"
+       ],
+       [
+        "Press-in",
+        "No impact at all",
+        "Vibration and noise free"
+       ]
+      ],
+      "v": 2,
+      "ref": -1
+     }
+    },
+    {
+     "p": "A conventional hydraulic hammer on a large offshore pile can reach 180 to 185 decibels at 750 metres. Most of this technology was developed for offshore wind. The smaller versions, like bubble curtains, enclosures, variable moment vibros and press-in, are the ones that fit a wharf or jetty job."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "How does BLUE Piling reduce noise?",
+     "opts": [
+      "A rubber cushion",
+      "A water mass gives a longer, pushing blow",
+      "Vibration"
+     ],
+     "a": 1,
+     "why": "Up to 20 dB SEL less."
+    },
+    {
+     "q": "Three ways to reduce underwater noise?",
+     "opts": [
+      "Source, path, absorption",
+      "Hammer, crane, barge",
+      "Day, night, tide"
+     ],
+     "a": 0,
+     "why": "Reduce at source, break the path, or absorb."
+    }
+   ],
+   "items": [
+    {
+     "id": "b401",
+     "t": "Conventional hammer, large offshore pile",
+     "m": "180 to 185 dB at 750 m"
+    },
+    {
+     "id": "b402",
+     "t": "Airborne enclosure",
+     "m": "10 to 18 dB(A) less site noise"
+    }
+   ],
+   "speak": [
+    "A bubble curtain could let us keep piling inside the fauna limits."
+   ],
+   "links": [
+    {
+     "title": "Practical Engineering: bubble curtains (video)",
+     "u": "https://practical.engineering/blog/2025/9/2/vu8muxhlym70190ox3n2liwux88boy",
+     "k": "video"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "group": "tech",
+   "kind": "read",
+   "code": "B5",
+   "color": "steel",
+   "title": "Positioning and monitoring",
+   "blurb": "From theodolites to RTK GNSS on the barge.",
+   "intro": "From theodolites to RTK GNSS on the barge.",
+   "blocks": [
+    {
+     "p": "The traditional way to position a pile over water is two or three theodolites intersecting lines of sight. It is slow and only tells you afterwards where the pile went. The current approach is real time guidance."
+    },
+    {
+     "list": [
+      "RTK GNSS with motion sensors gives centimetre level position and tracks pile angle, depth and position live.",
+      "Systems combining a total station, motion sensors and GNSS measure pile positions from a moving barge to better than 10 cm.",
+      "A GPS based guidance system on a piling barge was reported to improve horizontal accuracy to under 1 cm."
+     ]
+    },
+    {
+     "box": "key",
+     "title": "Why it pays",
+     "p": "GNSS guidance turns position from something you discover after the pile is down into something the operator sees while pitching, which is exactly when correction is cheap."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Accuracy reported from a moving barge with total station, motion sensors and GNSS?",
+     "opts": [
+      "< 10 cm",
+      "< 1 m",
+      "< 1 mm"
+     ],
+     "a": 0,
+     "why": "Measured in real time during piling."
+    },
+    {
+     "q": "Main value of real-time guidance?",
+     "opts": [
+      "Prettier reports",
+      "You see position while pitching, when correction is cheap",
+      "Fewer surveyors"
+     ],
+     "a": 1,
+     "why": "Ties back to tolerances."
+    }
+   ],
+   "items": [
+    {
+     "id": "b501",
+     "t": "Traditional over-water positioning",
+     "m": "Two or three theodolites intersecting lines of sight"
+    },
+    {
+     "id": "b502",
+     "t": "RTK GNSS",
+     "m": "Centimetre positioning with real-time corrections"
+    }
+   ],
+   "speak": [
+    "With GNSS guidance the operator sees the position while he's pitching the pile."
+   ],
+   "links": [
+    {
+     "title": "Pile Buck: GNSS pile positioning",
+     "u": "https://pilebuck.com/?p=32456",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "group": "tech",
+   "kind": "read",
+   "code": "B6",
+   "color": "steel",
+   "title": "Underwater cutting",
+   "blurb": "Diamond wire, abrasive water jet, shears and explosives.",
+   "intro": "Diamond wire, abrasive water jet, shears and explosives.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Method",
+       "How",
+       "Best for"
+      ],
+      "rows": [
+       [
+        "Diamond wire saw",
+        "A diamond beaded wire loop driven by wheels; diver or ROV operated",
+        "Steel and concrete piles, large diameters"
+       ],
+       [
+        "Abrasive water jet",
+        "Sand or slurry in a 10,000 to 15,000 psi jet",
+        "Restricted access; can cut both walls of a tube"
+       ],
+       [
+        "Hydraulic shears, internal cutters",
+        "Mechanical shearing, or blades expanding inside the pile",
+        "Smaller steel sections; cutting from inside"
+       ],
+       [
+        "Explosives",
+        "Shaped charges",
+        "Rarely acceptable near marine fauna"
+       ]
+      ],
+      "v": -1,
+      "ref": -1
+     }
+    },
+    {
+     "box": "def",
+     "title": "A Queensland example",
+     "p": "In a wharf demolition in Brisbane, a diamond wire saw with three full time dive crews cut two hundred steel and concrete piles, some more than a metre in diameter, in four months."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Abrasive water jet working pressure?",
+     "opts": [
+      "1,000 to 2,000 psi",
+      "10,000 to 15,000 psi",
+      "100,000 psi"
+     ],
+     "a": 1,
+     "why": "Sand or slurry in the jet."
+    },
+    {
+     "q": "Why are explosives rarely used near fauna?",
+     "opts": [
+      "Too slow",
+      "Work stops while wildlife is nearby, and impact risk",
+      "Too cheap"
+     ],
+     "a": 1,
+     "why": "Shut-downs make them uneconomic."
+    }
+   ],
+   "items": [
+    {
+     "id": "b601",
+     "t": "Diamond wire advantage",
+     "m": "Cuts steel and concrete, large diameters; less blade trapping"
+    },
+    {
+     "id": "b602",
+     "t": "Abrasive water jet advantage",
+     "m": "Small head for restricted access"
+    }
+   ],
+   "speak": [
+    "The divers will cut the pile with a diamond wire saw."
+   ],
+   "links": [
+    {
+     "title": "Acteon: diamond wire machines",
+     "u": "https://acteon.com/products-services/surface-and-subsea-diamond-wire-machines/",
+     "k": "read"
+    }
+   ]
+  },
+  {
+   "id": "b7",
+   "group": "tech",
+   "kind": "read",
+   "code": "B7",
+   "color": "reef",
+   "title": "Pile protection systems",
+   "blurb": "Petrolatum tape, jackets and grouted systems.",
+   "intro": "Petrolatum tape, jackets and grouted systems.",
+   "blocks": [
+    {
+     "p": "Petrolatum tape systems are the standard way to protect existing steel piles in the splash and tidal zones, where coatings fail first and cathodic protection does not reach."
+    },
+    {
+     "list": [
+      "The tape is cold applied and works under water or on wet surfaces: wrapped with enough tension it displaces water and bonds to the steel.",
+      "It needs an outer jacket or heavy duty tape over it to protect it from damage.",
+      "At least two layers of tape at every point of the protected area.",
+      "Systems range from tape plus banded HDPE jackets, to bolted jackets, to fibre form jackets filled with grout for repair."
+     ]
+    },
+    {
+     "box": "def",
+     "title": "Queensland reference",
+     "p": "At a coal terminal near Mackay, more than twenty eight kilometres of marine piling tape and four thousand two hundred jackets were supplied for long term protection of the marine assets."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Minimum layers of marine piling tape?",
+     "opts": [
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "why": "At every point in the protected area."
+    },
+    {
+     "q": "Can petrolatum tape be applied under water?",
+     "opts": [
+      "No",
+      "Yes: wrapped with tension it displaces water",
+      "Only above 20 °C"
+     ],
+     "a": 1,
+     "why": "It still needs an outer jacket."
+    }
+   ],
+   "items": [
+    {
+     "id": "b701",
+     "t": "Why wrap piles in the splash zone?",
+     "m": "Coatings fail first and CP doesn't reach there"
+    },
+    {
+     "id": "b702",
+     "t": "Grouted fibre form jacket",
+     "m": "Used for repair of damaged piles"
+    }
+   ],
+   "speak": [
+    "We wrap the splash zone because that's where the coating fails first."
+   ],
+   "links": []
+  },
+  {
+   "id": "b8",
+   "group": "tech",
+   "kind": "read",
+   "code": "B8",
+   "color": "navy",
+   "title": "Lessons from other projects",
+   "blurb": "Port Hedland, a long bridge, coralline ground and a Brisbane demolition.",
+   "intro": "Port Hedland, a long bridge, coralline ground and a Brisbane demolition.",
+   "blocks": [
+    {
+     "box": "def",
+     "title": "Iron ore berth, Port Hedland",
+     "p": "A wharf extension and seven berthing dolphins on 143 open ended steel piles, 1.2 metres in diameter, with driving shoes. The team risk rated the piling at design stage and planned the test programme with it."
+    },
+    {
+     "box": "def",
+     "title": "Driven piles on a long bridge",
+     "p": "Piles were driven to nominal refusal. Boreholes were drilled before driving to help pick toe levels, and as built toe levels were accepted by checking rock levels, refusal levels and PDA data. Agreeing in advance how design and as built toe levels will be reconciled speeds up acceptance."
+    },
+    {
+     "box": "def",
+     "title": "Coralline ground in the Pacific",
+     "p": "Piling in coral derived ground ran into several issues. Calcareous ground near the Reef can behave very differently from silica sand, so it needs specific investigation and test piles before production."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why test piles first in coralline ground?",
+     "opts": [
+      "Habit",
+      "Calcareous ground can behave very differently from silica sand",
+      "It's cheaper"
+     ],
+     "a": 1,
+     "why": "Specific investigation and test piles first."
+    }
+   ],
+   "items": [
+    {
+     "id": "b801",
+     "t": "Bridge piling lesson",
+     "m": "Agree in advance how design and as-built toe levels will be reconciled"
+    }
+   ],
+   "speak": [
+    "In coral ground we want test piles before production starts."
+   ],
+   "links": []
+  },
+  {
+   "id": "b9",
+   "group": "tech",
+   "kind": "read",
+   "code": "B9",
+   "color": "amber",
+   "title": "What a contractor could adopt",
+   "blurb": "From a notice log to a press-in piler, and how to justify equipment.",
+   "intro": "From a notice log to a press-in piler, and how to justify equipment.",
+   "blocks": [
+    {
+     "table": {
+      "cols": [
+       "Option",
+       "Why",
+       "What it takes"
+      ],
+      "rows": [
+       [
+        "Hold point and notice log on every job",
+        "Evidence for standby and EOT",
+        "A template and discipline"
+       ],
+       [
+        "Wave equation analysis at every tender",
+        "Justifies the hammer and the price",
+        "A geotechnical consultant or a licence"
+       ],
+       [
+        "Test programme as a value engineering offer",
+        "More testing raises φg and can shorten piles",
+        "A designer willing to re-run the design"
+       ],
+       [
+        "GNSS guidance on the piling barge",
+        "Position seen while pitching",
+        "Hire or buy; surveyor training"
+       ],
+       [
+        "Underwater noise plan template and trained observers",
+        "Reef-adjacent work will need it",
+        "Staff training"
+       ],
+       [
+        "Variable-moment vibratory hammer",
+        "Lower vibration near existing structures",
+        "Hire first to prove use, then buy"
+       ],
+       [
+        "Bubble curtain or noise enclosure",
+        "Meets fauna limits without stopping",
+        "Hire for specific jobs"
+       ],
+       [
+        "Press-in piler",
+        "No noise or vibration",
+        "A big capital decision"
+       ],
+       [
+        "Diamond wire saw and certified pile wrap crew",
+        "Removal and maintenance work at every port",
+        "Hire the saw; supplier certification"
+       ]
+      ],
+      "v": -1,
+      "ref": -1
+     }
+    },
+    {
+     "box": "key",
+     "title": "How to decide on equipment",
+     "p": "Before buying, hire it on one real job and record the time and cost saved against the method it replaced. That number, divided into the purchase price, gives you the payback in jobs, and it is the argument to take to management."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Best way to justify buying equipment?",
+     "opts": [
+      "A brochure",
+      "Hire it on a real job, measure the saving, work out the payback",
+      "Gut feel"
+     ],
+     "a": 1,
+     "why": "Payback in jobs is the argument."
+    },
+    {
+     "q": "Cheapest, quickest upgrade on the list?",
+     "opts": [
+      "Press-in piler",
+      "Hold point and notice log",
+      "Bubble curtain"
+     ],
+     "a": 1,
+     "why": "A template and discipline."
+    }
+   ],
+   "items": [
+    {
+     "id": "b901",
+     "t": "Value engineering lever",
+     "m": "Offer more testing to raise φg and shorten the piles"
+    }
+   ],
+   "speak": [
+    "Let's hire it on one job first and measure what it saves."
+   ],
+   "links": []
+  }
+ ]
+}
