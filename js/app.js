@@ -533,9 +533,10 @@ function viewLab(setId) {
     return;
   }
   if (setId === "weak") {
-    const wpw = weakPronWords().slice(0, 20), wph = weakPhonemes().slice(0, 12);
+    const wpw = weakPronWords().slice(0, 20), wph = weakPhonemes().slice(0, 12), drill = el("div");
     app.replaceChildren(header("My weak sounds", "From your recordings. Sounds need at least 3 attempts to show.", back),
-      el("h2", { class: "sec" }, "Sounds"), wph.length ? el("div", { class: "phgrid" }, wph.map(p => el("div", { class: "card ph1 " + scoreClass(p.avg) }, el("b", null, p.k), el("span", null, p.avg + "% · " + p.n + "×"), el("small", null, p.eg.join(", "))))) : el("p", { class: "muted" }, "Nothing yet."),
+      el("h2", { class: "sec" }, "Sounds"), wph.length ? el("div", { class: "phgrid" }, wph.map(p => el("button", { type: "button", class: "card ph1 " + scoreClass(p.avg), onclick: () => { drill.replaceChildren(el("h2", { class: "sec" }, "Drill: " + p.k), ...[...new Set(p.eg)].slice(0, 8).map(w => speakCard(w, { key: "w:" + w, compact: true }))); drill.scrollIntoView({ behavior: "smooth" }); } }, el("b", null, p.k), el("span", null, p.avg + "% · " + p.n + "×"), el("small", null, p.eg.join(", "))))) : el("p", { class: "muted" }, "Nothing yet."),
+      wph.length ? el("p", { class: "muted small" }, "Tap a sound to drill its words.") : null, drill,
       el("h2", { class: "sec" }, "Words"), wpw.length ? el("div", null, wpw.map(w => speakCard(w.k, { key: "w:" + w.k, compact: true, extra: w.ctx ? el("p", { class: "muted small" }, "From: " + w.ctx + " · avg " + w.avg + "%") : null }))) : el("p", { class: "muted" }, "Nothing yet. Words under 70% land here."));
     return;
   }
@@ -561,6 +562,12 @@ function viewLab(setId) {
     body.append(el("h2", { class: "sec" }, "1. Hear it, pick the drawing value"), qbox, el("h2", { class: "sec" }, "2. Read it out loud"));
     runQs(qbox, qs, {});
     set.items.forEach(n => body.append(speakCard(n.say, { key: "lab:" + n.say, compact: true, extra: el("p", { class: "guide" }, "Written: ", el("b", null, n.w), n.note ? " · " + n.note : "") })));
+  } else if (set.kind === "connected") {
+    const qbox = el("div", { class: "card" });
+    const qs = pickN(set.items, 8).map(c => { const o = shuffle([c, ...pickN(set.items.filter(x => x !== c), 3)]); return { say: c.s, prompt: "What does it mean?", opts: o.map(x => x.m), a: o.indexOf(c), why: "“" + c.s + "” = " + c.m + (c.note ? " " + c.note : "") }; });
+    body.append(el("h2", { class: "sec" }, "1. Hear it, get the meaning"), qbox, el("h2", { class: "sec" }, "2. Say it like a local"));
+    runQs(qbox, qs, {});
+    set.items.forEach(c => body.append(speakCard(c.s, { key: "lab:" + c.s, compact: true, extra: el("p", { class: "guide" }, c.guide ? el("b", null, c.guide) : null, " · " + c.m, c.note ? el("span", { class: "muted" }, " · " + c.note) : null) })));
   }
 }
 

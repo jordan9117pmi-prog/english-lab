@@ -283,3 +283,5 @@ details.shadow{margin-top:12px}details.shadow summary{cursor:pointer;font-weight
 .legend{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .links{display:flex;flex-direction:column;gap:8px}
 .links a{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+
+button.ph1{font:inherit;text-align:left;cursor:pointer;width:100%}
